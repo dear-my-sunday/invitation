@@ -51,19 +51,25 @@ header p{margin:8px 0 0;font-size:clamp(13px,3.7vw,15px);line-height:1.5;color:r
 #test.picking #paper,#test.picking #tapHint{opacity:0;pointer-events:none}
 #test.picking .controls{opacity:0;pointer-events:none}
 .controls{transition:opacity .6s .1s}
-/* --- 그림 고르기 --- */
-#pick{position:absolute;inset:0;display:none;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px 10px;z-index:2}
-#test.picking #pick{display:grid}
-.pc{position:relative;min-height:0;min-width:0;border:0;background:none;padding:6px;touch-action:manipulation;
-  animation:up .95s cubic-bezier(.2,1.05,.3,1) both;animation-delay:calc(var(--i)*.13s + .25s)}
+/* --- 그림 고르기 (캐러셀) --- */
+#pick{position:absolute;inset:0;display:none;flex-direction:column;z-index:2;animation:up 1s cubic-bezier(.2,1.05,.3,1) .2s both}
+#test.picking #pick{display:flex}
+#pick.out{opacity:0;transition:opacity .45s}
+.car{flex:1;min-height:0;display:flex;align-items:center;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;--cw:66vw;padding:0 calc((100% - var(--cw)) / 2);margin:0 -18px;overscroll-behavior-x:contain}
+.car::-webkit-scrollbar{display:none}
+.pc{flex:0 0 var(--cw);height:92%;scroll-snap-align:center;scroll-snap-stop:always;border:0;background:none;padding:6px;touch-action:pan-x;
+  display:block;min-width:0}
 .pc img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 8px 14px rgba(0,0,0,.55));
-  animation:bob2 3.2s ease-in-out infinite;animation-delay:calc(var(--i)*-.7s);transition:transform .2s}
-.pc:active img{transform:scale(.94)}
+  transform:scale(var(--s,.8));opacity:var(--o,.5);will-change:transform}
 .pc.sel{visibility:hidden}
-.pc.away{animation:away .55s cubic-bezier(.6,0,.9,.4) both;animation-delay:calc(var(--i)*.04s)}
-@keyframes up{from{transform:translateY(105vh) rotate(10deg)}to{transform:none}}
-@keyframes away{to{transform:translateY(110vh) rotate(-8deg)}}
-@keyframes bob2{50%{transform:translateY(-5px) rotate(1.5deg)}}
+.pbar{flex:none;display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:4px}
+.pd{display:flex;gap:8px}
+.pd i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.28);transition:all .25s}
+.pd i.on{background:#fff;width:22px;border-radius:99px}
+#choose{width:100%;border:0;border-radius:99px;padding:15px 20px;font-family:var(--font);font-size:18px;background:#fff;color:#0a0a0a;touch-action:manipulation}
+#choose:active{transform:scale(.97)}
+@keyframes up{from{transform:translateY(105vh)}to{transform:none}}
 .fly{position:fixed;z-index:20;pointer-events:none;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.55));
   transition:left .85s cubic-bezier(.3,.9,.3,1),top .85s cubic-bezier(.3,.9,.3,1),width .85s cubic-bezier(.3,.9,.3,1),height .85s cubic-bezier(.3,.9,.3,1)}
 
@@ -139,10 +145,13 @@ header p{margin:8px 0 0;font-size:clamp(13px,3.7vw,15px);line-height:1.5;color:r
     <canvas id="paper"></canvas>
     <div id="tapHint">✦ 톡! 톡! 그림 위를 눌러보세요</div>
     <div id="pick">
-      <button class="pc" style="--i:0" data-i="1" aria-label="초록 책"><img src="assets/1.webp" alt=""></button>
-      <button class="pc" style="--i:1" data-i="2" aria-label="고양이"><img src="assets/2.webp" alt=""></button>
-      <button class="pc" style="--i:2" data-i="3" aria-label="케이크"><img src="assets/3.webp" alt=""></button>
-      <button class="pc" style="--i:3" data-i="4" aria-label="헤드폰"><img src="assets/4.webp" alt=""></button>
+      <div class="car" id="car">
+        <button class="pc" data-i="3" aria-label="케이크"><img src="assets/3.webp" alt=""></button>
+        <button class="pc" data-i="6" aria-label="천사"><img src="assets/6.webp" alt=""></button>
+        <button class="pc" data-i="2" aria-label="고양이"><img src="assets/2.webp" alt=""></button>
+        <button class="pc" data-i="4" aria-label="헤드폰"><img src="assets/4.webp" alt=""></button>
+      </div>
+      <div class="pbar"><div class="pd" id="pd"></div><button id="choose">이 그림으로 할래요</button></div>
     </div>
   </div>
 
@@ -321,10 +330,25 @@ const buzz = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (
 /* =====================================================
    0. 그림 고르기 (밑에서 올라옴 → 선택하면 위로 이동)
    ===================================================== */
-const sub = $('#sub'), testEl = $('#test'), pickEl = $('#pick');
-sub.innerHTML = '먼저, 마음이 끌리는 그림 <b style="font-weight:400;color:#fff">하나</b>를 골라보세요.';
-pickEl.addEventListener('click', e => {
-  const btn = e.target.closest('.pc'); if (!btn || chosen || pickEl.dataset.busy) return;
+const sub = $('#sub'), testEl = $('#test'), pickEl = $('#pick'), car = $('#car'), pd = $('#pd');
+sub.innerHTML = '좌우로 넘겨서, 마음이 끌리는 그림 <b style="font-weight:400;color:#fff">하나</b>를 골라보세요.';
+const cards = [...car.querySelectorAll('.pc')];
+cards.forEach(() => pd.appendChild(document.createElement('i')));
+let cur = 0;
+function carUpdate() {
+  const cr = car.getBoundingClientRect(), mid = cr.left + cr.width / 2;
+  let best = 0, bd = 1e9;
+  cards.forEach((c, k) => {
+    const r = c.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid), n = clamp(d / r.width);
+    const img = c.firstElementChild; img.style.setProperty('--s', (1 - n * .22).toFixed(3)); img.style.setProperty('--o', (1 - n * .55).toFixed(3));
+    if (d < bd) { bd = d; best = k; }
+  });
+  if (best !== cur || !pd.querySelector('.on')) { cur = best; [...pd.children].forEach((d, k) => d.classList.toggle('on', k === cur)); }
+}
+car.addEventListener('scroll', () => requestAnimationFrame(carUpdate), { passive: true });
+carUpdate(); setTimeout(carUpdate, 300); window.addEventListener('resize', carUpdate);
+function choose(btn) {
+  if (chosen || pickEl.dataset.busy) return;
   pickEl.dataset.busy = 1; snd('pop'); buzz(15);
   const img = btn.querySelector('img'), src = new Image(); src.src = img.src;
   const go2 = () => {
@@ -333,9 +357,7 @@ pickEl.addEventListener('click', e => {
     const fly = document.createElement('img'); fly.src = img.src; fly.className = 'fly';
     Object.assign(fly.style, { left: ir.left + from.x + 'px', top: ir.top + from.y + 'px', width: from.w + 'px', height: from.h + 'px' });
     document.body.appendChild(fly);
-    btn.classList.add('sel');
-    pickEl.querySelectorAll('.pc:not(.sel)').forEach(b => b.classList.add('away'));
-    sub.style.opacity = 0;
+    btn.classList.add('sel'); pickEl.classList.add('out'); sub.style.opacity = 0;
     requestAnimationFrame(() => requestAnimationFrame(() => Object.assign(fly.style, { left: wr.left + to.x + 'px', top: wr.top + to.y + 'px', width: to.w + 'px', height: to.h + 'px' })));
     setTimeout(() => {
       chosen = src; buildPaper(); needPaper = true;
@@ -346,7 +368,12 @@ pickEl.addEventListener('click', e => {
     }, 900);
   };
   src.complete ? go2() : (src.onload = go2);
+}
+car.addEventListener('click', e => {
+  const btn = e.target.closest('.pc'); if (!btn) return;
+  if (cards.indexOf(btn) === cur) choose(btn); else btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
 });
+$('#choose').addEventListener('click', () => choose(cards[cur]));
 sub.style.transition = 'opacity .4s';
 
 /* =====================================================
