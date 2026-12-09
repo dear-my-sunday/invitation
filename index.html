@@ -39,18 +39,33 @@ header p{margin:8px 0 0;font-size:clamp(13px,3.7vw,15px);line-height:1.5;color:r
 
 #paperWrap{position:relative;flex:1;min-height:0;width:100%;max-width:430px}
 #paper{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation;cursor:pointer;
-  filter:drop-shadow(0 10px 22px rgba(0,0,0,.5))}
+  filter:drop-shadow(0 8px 14px rgba(0,0,0,.55))}
 #paperWrap.scan #paper{animation:scan .45s ease-in-out infinite alternate}
 @keyframes scan{from{filter:drop-shadow(0 10px 22px rgba(0,0,0,.5)) drop-shadow(0 0 4px rgba(255,255,255,.2))}
   to{filter:drop-shadow(0 10px 22px rgba(0,0,0,.5)) drop-shadow(0 0 22px rgba(255,255,255,.9))}}
-.plabel{position:absolute;pointer-events:none;font-family:var(--latin);font-weight:600;font-size:10px;letter-spacing:.2em;color:rgba(0,0,0,.38)}
-.plabel.tl{left:20px;top:17px}.plabel.br{right:20px;bottom:16px}
-#tapHint{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:6px;pointer-events:none;text-align:center;color:rgba(0,0,0,.5);font-size:clamp(15px,4.4vw,18px);line-height:1.45;
-  transition:opacity .35s}
-#tapHint b{font-weight:400;font-size:34px;color:rgba(0,0,0,.5);animation:bob 1.6s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-6px) scale(1.12)}}
+#tapHint{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);pointer-events:none;white-space:nowrap;
+  background:rgba(10,10,10,.78);color:#fff;border-radius:99px;padding:9px 16px;font-size:14px;transition:opacity .35s;
+  box-shadow:0 0 0 1px rgba(255,255,255,.35)}
 #tapHint.gone{opacity:0}
+#paper{transition:opacity .25s}
+#test.picking #paper,#test.picking #tapHint{opacity:0;pointer-events:none}
+#test.picking .controls{opacity:0;pointer-events:none}
+.controls{transition:opacity .6s .1s}
+/* --- 그림 고르기 --- */
+#pick{position:absolute;inset:0;display:none;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px 10px;z-index:2}
+#test.picking #pick{display:grid}
+.pc{position:relative;min-height:0;min-width:0;border:0;background:none;padding:6px;touch-action:manipulation;
+  animation:up .95s cubic-bezier(.2,1.05,.3,1) both;animation-delay:calc(var(--i)*.13s + .25s)}
+.pc img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 8px 14px rgba(0,0,0,.55));
+  animation:bob2 3.2s ease-in-out infinite;animation-delay:calc(var(--i)*-.7s);transition:transform .2s}
+.pc:active img{transform:scale(.94)}
+.pc.sel{visibility:hidden}
+.pc.away{animation:away .55s cubic-bezier(.6,0,.9,.4) both;animation-delay:calc(var(--i)*.04s)}
+@keyframes up{from{transform:translateY(105vh) rotate(10deg)}to{transform:none}}
+@keyframes away{to{transform:translateY(110vh) rotate(-8deg)}}
+@keyframes bob2{50%{transform:translateY(-5px) rotate(1.5deg)}}
+.fly{position:fixed;z-index:20;pointer-events:none;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.55));
+  transition:left .85s cubic-bezier(.3,.9,.3,1),top .85s cubic-bezier(.3,.9,.3,1),width .85s cubic-bezier(.3,.9,.3,1),height .85s cubic-bezier(.3,.9,.3,1)}
 
 .controls{width:100%;max-width:430px;flex:none;display:flex;flex-direction:column;align-items:center;gap:9px}
 #msg{min-height:20px;font-size:14px;color:var(--pink2);text-align:center;transition:opacity .25s}
@@ -113,18 +128,22 @@ header p{margin:8px 0 0;font-size:clamp(13px,3.7vw,15px);line-height:1.5;color:r
 <div id="sky"></div>
 
 <!-- ================= 1. 심리테스트 화면 ================= -->
-<main id="test">
+<main id="test" class="picking">
   <header>
     <div class="badge">PSYCHOLOGY TEST · No.07</div>
     <h1>펀칭 <em>심리테스트</em></h1>
-    <p>지금 마음이 가는 곳에 별을 뚫어보세요.<br>뚫는 자리와 개수로 <b style="font-weight:400;color:#fff">당신의 숨은 마음</b>을 읽어드려요.</p>
+    <p id="sub"></p>
   </header>
 
   <div id="paperWrap">
     <canvas id="paper"></canvas>
-    <div class="plabel tl">PUNCH CARD ✦ No.07</div>
-    <div class="plabel br">MIND LAB</div>
-    <div id="tapHint"><b>✦</b><span>톡! 톡!<br>마음 가는 곳을 눌러보세요</span></div>
+    <div id="tapHint">✦ 톡! 톡! 그림 위를 눌러보세요</div>
+    <div id="pick">
+      <button class="pc" style="--i:0" data-i="1" aria-label="초록 책"><img src="assets/1.webp" alt=""></button>
+      <button class="pc" style="--i:1" data-i="2" aria-label="고양이"><img src="assets/2.webp" alt=""></button>
+      <button class="pc" style="--i:2" data-i="3" aria-label="케이크"><img src="assets/3.webp" alt=""></button>
+      <button class="pc" style="--i:3" data-i="4" aria-label="헤드폰"><img src="assets/4.webp" alt=""></button>
+    </div>
   </div>
 
   <div class="controls">
@@ -221,6 +240,27 @@ function rrect(c, x, y, w, h, r) {
   c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
 }
 
+let chosen = null, fit = null, mask = null;       // 선택한 그림 / 캔버스 안에서의 위치 / 알파 마스크
+function fitRect(nw, nh, bw, bh, pad) {
+  const k = Math.min((bw - pad * 2) / nw, (bh - pad * 2) / nh), w = nw * k, h = nh * k;
+  return { x: (bw - w) / 2, y: (bh - h) / 2, w, h };
+}
+function buildPaper() {
+  const b = paperBg.getContext('2d');
+  b.setTransform(1, 0, 0, 1, 0, 0); b.clearRect(0, 0, paperBg.width, paperBg.height);
+  mask = null; fit = null;
+  if (!chosen) return;
+  fit = fitRect(chosen.naturalWidth, chosen.naturalHeight, pw, ph, 6);
+  b.setTransform(DPR, 0, 0, DPR, 0, 0);
+  b.drawImage(chosen, fit.x, fit.y, fit.w, fit.h);
+  try { mask = b.getImageData(0, 0, paperBg.width, paperBg.height).data; } catch (e) { mask = null; }   // file:// 에서는 막힘 → 사각 영역으로 대체
+}
+const solid = (x, y) => {
+  if (!fit || x < fit.x || y < fit.y || x > fit.x + fit.w || y > fit.y + fit.h) return false;
+  if (!mask) return true;
+  const px = Math.round(x * DPR), py = Math.round(y * DPR);
+  return mask[(py * paperBg.width + px) * 4 + 3] > 140;
+};
 function resize() {
   DPR = Math.min(window.devicePixelRatio || 1, 2);
   W = document.documentElement.clientWidth; H = window.innerHeight;
@@ -229,15 +269,7 @@ function resize() {
   pw = r.width; ph = r.height;
   paper.width = Math.round(pw * DPR); paper.height = Math.round(ph * DPR);
   paperBg.width = paper.width; paperBg.height = paper.height;
-  const b = paperBg.getContext('2d');
-  b.setTransform(DPR, 0, 0, DPR, 0, 0);
-  rrect(b, 0, 0, pw, ph, 26); b.fillStyle = '#f2f2f2'; b.fill();
-  b.save(); rrect(b, 0, 0, pw, ph, 26); b.clip();
-  b.fillStyle = 'rgba(0,0,0,.12)';
-  for (let y = 44; y < ph - 20; y += 24) for (let x = 24; x < pw - 10; x += 24) { b.beginPath(); b.arc(x, y, 1.1, 0, TAU); b.fill(); }
-  b.restore();
-  b.setLineDash([6, 6]); b.strokeStyle = 'rgba(0,0,0,.22)'; b.lineWidth = 1.3;
-  rrect(b, 10, 10, pw - 20, ph - 20, 19); b.stroke();
+  buildPaper();
   needPaper = true;
 }
 
@@ -286,6 +318,37 @@ function snd(kind) {
 const buzz = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
 
 /* =====================================================
+   0. 그림 고르기 (밑에서 올라옴 → 선택하면 위로 이동)
+   ===================================================== */
+const sub = $('#sub'), testEl = $('#test'), pickEl = $('#pick');
+sub.innerHTML = '먼저, 마음이 끌리는 그림 <b style="font-weight:400;color:#fff">하나</b>를 골라보세요.';
+pickEl.addEventListener('click', e => {
+  const btn = e.target.closest('.pc'); if (!btn || chosen || pickEl.dataset.busy) return;
+  pickEl.dataset.busy = 1; snd('pop'); buzz(15);
+  const img = btn.querySelector('img'), src = new Image(); src.src = img.src;
+  const go2 = () => {
+    const wr = $('#paperWrap').getBoundingClientRect(), ir = img.getBoundingClientRect();
+    const from = fitRect(src.naturalWidth, src.naturalHeight, ir.width, ir.height, 0), to = fitRect(src.naturalWidth, src.naturalHeight, wr.width, wr.height, 6);
+    const fly = document.createElement('img'); fly.src = img.src; fly.className = 'fly';
+    Object.assign(fly.style, { left: ir.left + from.x + 'px', top: ir.top + from.y + 'px', width: from.w + 'px', height: from.h + 'px' });
+    document.body.appendChild(fly);
+    btn.classList.add('sel');
+    pickEl.querySelectorAll('.pc:not(.sel)').forEach(b => b.classList.add('away'));
+    sub.style.opacity = 0;
+    requestAnimationFrame(() => requestAnimationFrame(() => Object.assign(fly.style, { left: wr.left + to.x + 'px', top: wr.top + to.y + 'px', width: to.w + 'px', height: to.h + 'px' })));
+    setTimeout(() => {
+      chosen = src; buildPaper(); needPaper = true;
+      testEl.classList.remove('picking');
+      sub.innerHTML = '이 그림에 마음이 가는 곳마다 <b style="font-weight:400;color:#fff">별</b>을 뚫어보세요.<br>자리와 개수로 당신의 숨은 마음을 읽어드려요.';
+      sub.style.opacity = 1;
+      requestAnimationFrame(() => requestAnimationFrame(() => fly.remove()));
+    }, 900);
+  };
+  src.complete ? go2() : (src.onload = go2);
+});
+sub.style.transition = 'opacity .4s';
+
+/* =====================================================
    1~2. 펀칭 (터치하면 별 구멍)
    ===================================================== */
 const holes = [], chips = [];
@@ -313,8 +376,10 @@ function updateUI() {
 function punch(e) {
   if (locked) return;
   const r = paper.getBoundingClientRect();
-  const R = clamp(pw * .052, 15, 21);
-  let x = clamp(e.clientX - r.left, R + 10, pw - R - 10), y = clamp(e.clientY - r.top, R + 10, ph - R - 10);
+  if (!fit) return;
+  const R = clamp(fit.w * .05, 13, 20);
+  const x = e.clientX - r.left, y = e.clientY - r.top, q = R * .6;
+  if (![[0, 0], [q, 0], [-q, 0], [0, q], [0, -q]].every(([dx, dy]) => solid(x + dx, y + dy))) { say('그림 위를 눌러주세요'); buzz(8); return; }
   if (holes.length >= MAX) { say('충분해요! 이제 결과를 확인해볼까요?'); buzz(8); return; }
   if (holes.some(h => Math.hypot(h.nx * pw - x, h.ny * ph - y) < R * 1.7)) { say('이미 뚫린 자리예요'); buzz(8); return; }
   holes.push({ nx: x / pw, ny: y / ph, R, rot: rand(-.3, .3), t0: performance.now() });
