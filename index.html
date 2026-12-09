@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#1b0d36">
-<title>펀칭 심리테스트 💗</title>
-<meta property="og:title" content="펀칭 심리테스트 💗">
+<meta name="theme-color" content="#0a0a0a">
+<title>펀칭 심리테스트</title>
+<meta property="og:title" content="펀칭 심리테스트">
 <meta property="og:description" content="마음 가는 곳에 별을 뚫어보세요. 결과가 도착했어요.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --pink:#ff4f8b; --pink2:#ff8fb8; --gold:#ffd166; --cream:#fff4e8; --ink:#2b1650;
+  --pink:#111; --pink2:#d8d8d8; --gold:#fff; --cream:#f3f3f3; --ink:#111;
   --font:'Jua','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
   --latin:'Fredoka','Jua',system-ui,sans-serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#0d0618;color:#fff;
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#0a0a0a;color:#fff;
   font-family:var(--font);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
   -webkit-text-size-adjust:100%}
-body{background:radial-gradient(120% 80% at 50% 0%,#3d1a75 0%,#1b0d36 55%,#0d0618 100%)}
+body{background:#0a0a0a}
 #sky{position:fixed;inset:0;pointer-events:none}
 #sky i{position:absolute;border-radius:50%;background:#fff;opacity:.15;animation:tw 3s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:.08;transform:scale(.8)}50%{opacity:.7;transform:scale(1.2)}}
@@ -32,7 +32,7 @@ body{background:radial-gradient(120% 80% at 50% 0%,#3d1a75 0%,#1b0d36 55%,#0d061
 #test.out{opacity:0;transform:translateY(-12px);pointer-events:none}
 header{text-align:center;width:100%;max-width:430px;flex:none}
 .badge{display:inline-block;font-family:var(--latin);font-weight:600;font-size:11px;letter-spacing:.18em;
-  color:var(--gold);border:1px solid rgba(255,209,102,.5);border-radius:99px;padding:4px 12px;margin-bottom:8px}
+  color:var(--gold);border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:4px 12px;margin-bottom:8px}
 h1{margin:0;font-size:clamp(25px,7.4vw,32px);font-weight:400;line-height:1.2;letter-spacing:-.01em}
 h1 em{font-style:normal;color:var(--pink2)}
 header p{margin:8px 0 0;font-size:clamp(13px,3.7vw,15px);line-height:1.5;color:rgba(255,255,255,.72)}
@@ -41,14 +41,14 @@ header p{margin:8px 0 0;font-size:clamp(13px,3.7vw,15px);line-height:1.5;color:r
 #paper{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation;cursor:pointer;
   filter:drop-shadow(0 10px 22px rgba(0,0,0,.5))}
 #paperWrap.scan #paper{animation:scan .45s ease-in-out infinite alternate}
-@keyframes scan{from{filter:drop-shadow(0 10px 22px rgba(0,0,0,.5)) drop-shadow(0 0 4px rgba(255,79,139,.2))}
-  to{filter:drop-shadow(0 10px 22px rgba(0,0,0,.5)) drop-shadow(0 0 22px rgba(255,79,139,.95))}}
-.plabel{position:absolute;pointer-events:none;font-family:var(--latin);font-weight:600;font-size:10px;letter-spacing:.2em;color:rgba(43,22,80,.38)}
+@keyframes scan{from{filter:drop-shadow(0 10px 22px rgba(0,0,0,.5)) drop-shadow(0 0 4px rgba(255,255,255,.2))}
+  to{filter:drop-shadow(0 10px 22px rgba(0,0,0,.5)) drop-shadow(0 0 22px rgba(255,255,255,.9))}}
+.plabel{position:absolute;pointer-events:none;font-family:var(--latin);font-weight:600;font-size:10px;letter-spacing:.2em;color:rgba(0,0,0,.38)}
 .plabel.tl{left:20px;top:17px}.plabel.br{right:20px;bottom:16px}
 #tapHint{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:6px;pointer-events:none;text-align:center;color:rgba(43,22,80,.5);font-size:clamp(15px,4.4vw,18px);line-height:1.45;
+  gap:6px;pointer-events:none;text-align:center;color:rgba(0,0,0,.5);font-size:clamp(15px,4.4vw,18px);line-height:1.45;
   transition:opacity .35s}
-#tapHint b{font-weight:400;font-size:34px;color:rgba(255,79,139,.55);animation:bob 1.6s ease-in-out infinite}
+#tapHint b{font-weight:400;font-size:34px;color:rgba(0,0,0,.5);animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-6px) scale(1.12)}}
 #tapHint.gone{opacity:0}
 
@@ -64,19 +64,18 @@ header p{margin:8px 0 0;font-size:clamp(13px,3.7vw,15px);line-height:1.5;color:r
   color:#fff;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18);transition:background .3s,transform .15s,box-shadow .3s;
   touch-action:manipulation}
 #go:disabled{color:rgba(255,255,255,.5)}
-#go.ready{background:linear-gradient(135deg,#ff6ea0,#ff3d7f);box-shadow:0 8px 28px rgba(255,61,127,.55),inset 0 0 0 0 transparent;animation:pulse 1.4s ease-in-out infinite}
+#go.ready{background:#fff;color:#0a0a0a;box-shadow:0 0 0 0 rgba(255,255,255,.6);animation:pulse 1.4s ease-in-out infinite}
 #go.ready:active{transform:scale(.97)}
-@keyframes pulse{50%{box-shadow:0 8px 40px rgba(255,61,127,.9)}}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(255,255,255,0)}}
 
 /* ---------- STAGE (flying stars / heart / title) ---------- */
 #stage{position:fixed;inset:0;pointer-events:none;z-index:5;transition:transform 1.3s cubic-bezier(.22,.9,.25,1)}
 #stage.lift{transform:translateY(var(--ty,0)) scale(var(--k,.6))}
 #stars{position:absolute;inset:0;width:100%;height:100%}
 #title{position:absolute;left:0;right:0;text-align:center;font-family:var(--latin);font-weight:600;color:#fff;
-  text-shadow:0 0 18px rgba(255,79,139,.75),0 3px 0 rgba(120,20,70,.5);line-height:1.08}
+  line-height:1.08}
 #title .l1{font-size:min(8.2vw,34px);letter-spacing:.02em;white-space:nowrap}
-#title .l2{font-size:min(17vw,70px);margin-top:2px;text-shadow:none;filter:drop-shadow(0 0 14px rgba(255,170,90,.55))}
-#title .l2 span{background:linear-gradient(180deg,#fff2b8,#ffd166 55%,#ff9bbd);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+#title .l2{font-size:min(17vw,70px);margin-top:2px;}
 #title span{display:inline-block;opacity:0;transform:translateY(46px) scale(.5) rotate(8deg)}
 #title.go span{animation:rise .75s cubic-bezier(.2,1.5,.4,1) forwards;animation-delay:calc(var(--i)*55ms)}
 @keyframes rise{to{opacity:1;transform:none}}
@@ -90,25 +89,24 @@ header p{margin:8px 0 0;font-size:clamp(13px,3.7vw,15px);line-height:1.5;color:r
   transition:transform 1.25s cubic-bezier(.2,.95,.25,1.04);pointer-events:none}
 #invite.show{transform:none;pointer-events:auto}
 .card{position:relative;max-width:480px;margin:0 auto;max-height:66dvh;max-height:66vh;overflow-y:auto;overscroll-behavior:contain;
-  background:linear-gradient(#fff9f1,#ffeddc);color:var(--ink);border-radius:30px 30px 0 0;padding:0 24px max(env(safe-area-inset-bottom),22px);
-  box-shadow:0 -18px 60px rgba(255,79,139,.35),0 -2px 0 rgba(255,255,255,.6) inset;text-align:center;-webkit-user-select:text;user-select:text}
+  background:#f3f3f3;color:var(--ink);border-radius:30px 30px 0 0;padding:0 24px max(env(safe-area-inset-bottom),22px);
+  box-shadow:0 -2px 0 #fff inset;text-align:center;-webkit-user-select:text;user-select:text}
 @supports(height:1dvh){.card{max-height:66dvh}}
-.perf{height:32px;margin:0 -24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='32' viewBox='0 0 34 32'%3E%3Cpath d='M17 8l2.6 5.4 5.9.8-4.3 4.1 1 5.8L17 21.3l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z' fill='%231b0d36' stroke='%231b0d36' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") repeat-x center/34px 32px;opacity:.9}
+.perf{height:32px;margin:0 -24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='32' viewBox='0 0 34 32'%3E%3Cpath d='M17 8l2.6 5.4 5.9.8-4.3 4.1 1 5.8L17 21.3l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z' fill='%230a0a0a' stroke='%230a0a0a' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") repeat-x center/34px 32px;opacity:.9}
 .eyebrow{font-family:var(--latin);font-weight:600;font-size:12px;letter-spacing:.3em;color:var(--pink);margin:6px 0 6px}
 .card h2{margin:0;font-size:clamp(26px,7.4vw,32px);font-weight:400;line-height:1.25}
 .card h2 em{font-style:normal;color:var(--pink)}
-.lead{margin:10px 0 16px;font-size:14px;line-height:1.55;color:rgba(43,22,80,.68)}
-.rows{border-top:2px dashed rgba(43,22,80,.18);text-align:left}
-.row{display:flex;gap:14px;align-items:flex-start;padding:15px 2px;border-bottom:2px dashed rgba(43,22,80,.18)}
+.lead{margin:10px 0 16px;font-size:14px;line-height:1.55;color:rgba(0,0,0,.62)}
+.rows{border-top:2px dashed rgba(0,0,0,.25);text-align:left}
+.row{display:flex;gap:14px;align-items:flex-start;padding:15px 2px;border-bottom:2px dashed rgba(0,0,0,.25)}
 .tag{flex:none;width:86px;font-family:var(--latin);font-weight:600;font-size:11px;letter-spacing:.16em;color:#fff;
   background:var(--pink);border-radius:99px;text-align:center;padding:6px 0;margin-top:3px}
-.row:nth-child(2) .tag{background:#9b6bff}.row:nth-child(3) .tag{background:#ff9a3c}
 .val b{display:block;font-weight:400;font-size:clamp(18px,5.2vw,21px);line-height:1.3}
-.val small{display:block;margin-top:3px;font-size:13px;line-height:1.45;color:rgba(43,22,80,.62)}
+.val small{display:block;margin-top:3px;font-size:13px;line-height:1.45;color:rgba(0,0,0,.58)}
 .sw{display:flex;gap:6px;margin-top:8px}
-.sw i{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7),0 1px 4px rgba(43,22,80,.3)}
+.sw i{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7),0 0 0 1px rgba(0,0,0,.35)}
 .bye{margin:16px 0 0;font-size:15px;color:var(--ink)}
-.again{margin:8px 0 0;background:none;border:0;font-family:var(--font);font-size:13px;color:rgba(43,22,80,.45);text-decoration:underline;padding:8px;touch-action:manipulation}
+.again{margin:8px 0 0;background:none;border:0;font-family:var(--font);font-size:13px;color:rgba(0,0,0,.45);text-decoration:underline;padding:8px;touch-action:manipulation}
 </style>
 </head>
 <body>
@@ -152,8 +150,8 @@ header p{margin:8px 0 0;font-size:clamp(13px,3.7vw,15px);line-height:1.5;color:r
   <div class="card">
     <div class="perf"></div>
     <div class="eyebrow">YOU'RE INVITED</div>
-    <h2><em>SH</em>의 생일파티에<br>초대합니다 💗</h2>
-    <p class="lead">심리테스트 결과, 당신은<br><b style="font-weight:400;color:var(--pink)">"꼭 와야 하는 사람"</b> 이래요.</p>
+    <h2><em>SH</em>의 생일파티에<br>초대합니다</h2>
+    <p class="lead">심리테스트 결과, 당신은<br><b style="font-weight:400;color:#000;text-decoration:underline">"꼭 와야 하는 사람"</b> 이래요.</p>
 
     <!-- ✏️ 아래 내용(시간 / 장소 / 드레스코드)을 실제 정보로 바꿔주세요 -->
     <div class="rows">
@@ -167,8 +165,8 @@ header p{margin:8px 0 0;font-size:clamp(13px,3.7vw,15px);line-height:1.5;color:r
       </div>
       <div class="row">
         <div class="tag">DRESS</div>
-        <div class="val"><b>Pink &amp; Black</b><small>핑크 포인트 하나만 넣어주세요</small>
-          <div class="sw"><i style="background:#ff4f8b"></i><i style="background:#1b0d36"></i><i style="background:#fff"></i></div>
+        <div class="val"><b>Black &amp; White</b><small>블랙 또는 화이트로 맞춰주세요</small>
+          <div class="sw"><i style="background:#0a0a0a"></i><i style="background:#fff"></i><i style="background:#9a9a9a"></i></div>
         </div>
       </div>
     </div>
@@ -233,14 +231,12 @@ function resize() {
   paperBg.width = paper.width; paperBg.height = paper.height;
   const b = paperBg.getContext('2d');
   b.setTransform(DPR, 0, 0, DPR, 0, 0);
-  const g = b.createLinearGradient(0, 0, pw * .4, ph);
-  g.addColorStop(0, '#fffaf3'); g.addColorStop(1, '#ffe9d6');
-  rrect(b, 0, 0, pw, ph, 26); b.fillStyle = g; b.fill();
+  rrect(b, 0, 0, pw, ph, 26); b.fillStyle = '#f2f2f2'; b.fill();
   b.save(); rrect(b, 0, 0, pw, ph, 26); b.clip();
-  b.fillStyle = 'rgba(43,22,80,.09)';
+  b.fillStyle = 'rgba(0,0,0,.12)';
   for (let y = 44; y < ph - 20; y += 24) for (let x = 24; x < pw - 10; x += 24) { b.beginPath(); b.arc(x, y, 1.1, 0, TAU); b.fill(); }
   b.restore();
-  b.setLineDash([6, 6]); b.strokeStyle = 'rgba(43,22,80,.16)'; b.lineWidth = 1.3;
+  b.setLineDash([6, 6]); b.strokeStyle = 'rgba(0,0,0,.22)'; b.lineWidth = 1.3;
   rrect(b, 10, 10, pw - 20, ph - 20, 19); b.stroke();
   needPaper = true;
 }
@@ -253,18 +249,11 @@ function sprite(key) {
   const x = c.getContext('2d'), m = SPR / 2;
   x.lineJoin = 'round';
   if (key === 'chip') {
-    starPath(x, m, m, SPR_R * .95, 0); x.fillStyle = '#fff1de'; x.fill();
-    x.strokeStyle = 'rgba(160,110,90,.5)'; x.lineWidth = 3; x.stroke();
+    starPath(x, m, m, SPR_R * .95, 0); x.fillStyle = '#f2f2f2'; x.fill();
+    x.strokeStyle = 'rgba(0,0,0,.45)'; x.lineWidth = 3; x.stroke();
   } else {
-    const [h, s, l] = key.split(',').map(Number);
-    x.shadowColor = `hsla(${h},${s}%,${l}%,.9)`; x.shadowBlur = 26;
-    starPath(x, m, m, SPR_R * .9, 0); x.fillStyle = `hsl(${h},${s}%,${l}%)`; x.lineWidth = 12; x.strokeStyle = x.fillStyle;
-    x.fill(); x.stroke();
-    x.shadowBlur = 0;
-    const g = x.createLinearGradient(m - 40, m - 50, m + 40, m + 50);
-    g.addColorStop(0, `hsl(${h},${s}%,${Math.min(96, l + 20)}%)`); g.addColorStop(1, `hsl(${h},${s}%,${l - 6}%)`);
-    starPath(x, m, m, SPR_R * .9, 0); x.fillStyle = g; x.strokeStyle = g; x.fill(); x.stroke();
-    starPath(x, m, m - 3, SPR_R * .42, 0); x.fillStyle = 'rgba(255,255,255,.35)'; x.fill();
+    x.fillStyle = x.strokeStyle = key; x.lineWidth = 12;
+    starPath(x, m, m, SPR_R * .9, 0); x.fill(); x.stroke();
   }
   return sprites[key] = c;
 }
@@ -307,8 +296,8 @@ for (let i = 0; i < MIN; i++) dotsEl.insertAdjacentHTML('beforeend', `<svg viewB
 dotsEl.insertAdjacentHTML('beforeend', '<span class="more"></span>');
 const dotNodes = [...dotsEl.querySelectorAll('svg')], moreEl = dotsEl.querySelector('.more');
 
-const MSGS = ['오, 첫 구멍! 과감한데요?', '그 자리를 고르다니… 흥미로워요', '점점 속마음이 보여요 👀', '패턴을 읽는 중…',
-  '오… 뭔가 나오는데?', '거의 다 읽혔어요', '이 정도면 꽤 솔직한 사람', '조금만 더요…', '마지막 한 개…!', '분석 준비 완료 ✨'];
+const MSGS = ['오, 첫 구멍! 과감한데요?', '그 자리를 고르다니… 흥미로워요', '점점 속마음이 보여요', '패턴을 읽는 중…',
+  '오… 뭔가 나오는데?', '거의 다 읽혔어요', '이 정도면 꽤 솔직한 사람', '조금만 더요…', '마지막 한 개…!', '분석 준비 완료 ✦'];
 let msgT;
 function say(t) { msg.textContent = t; clearTimeout(msgT); msgT = setTimeout(() => { if (!locked) msg.innerHTML = '&nbsp;'; }, 2600); }
 
@@ -316,7 +305,7 @@ function updateUI() {
   const n = holes.length;
   dotNodes.forEach((d, i) => d.classList.toggle('on', i < n));
   moreEl.style.display = n > MIN ? 'inline' : 'none'; moreEl.textContent = '+' + (n - MIN);
-  if (n >= MIN) { go.disabled = false; go.classList.add('ready'); go.textContent = '결과 확인하기 ✨'; }
+  if (n >= MIN) { go.disabled = false; go.classList.add('ready'); go.textContent = '결과 확인하기 ✦'; }
   else { go.textContent = `별을 ${MIN - n}개 더 뚫어주세요`; }
   if (n === 0) go.textContent = `별을 ${MIN}개 뚫어주세요`;
 }
@@ -327,7 +316,7 @@ function punch(e) {
   const R = clamp(pw * .052, 15, 21);
   let x = clamp(e.clientX - r.left, R + 10, pw - R - 10), y = clamp(e.clientY - r.top, R + 10, ph - R - 10);
   if (holes.length >= MAX) { say('충분해요! 이제 결과를 확인해볼까요?'); buzz(8); return; }
-  if (holes.some(h => Math.hypot(h.nx * pw - x, h.ny * ph - y) < R * 1.7)) { say('이미 뚫린 자리예요 🙈'); buzz(8); return; }
+  if (holes.some(h => Math.hypot(h.nx * pw - x, h.ny * ph - y) < R * 1.7)) { say('이미 뚫린 자리예요'); buzz(8); return; }
   holes.push({ nx: x / pw, ny: y / ph, R, rot: rand(-.3, .3), t0: performance.now() });
   needPaper = true;
   chips.push({ x: r.left + x, y: r.top + y, vx: rand(-70, 70), vy: rand(-260, -120), rot: rand(-.5, .5), vr: rand(-6, 6), R: R * .8, t: 0 });
@@ -352,7 +341,7 @@ function paperDraw(now) {
     const R = h.R * s; starPath(c, h.nx * pw, h.ny * ph, R * .88, h.rot); c.lineWidth = R * .22; c.fill(); c.stroke();
   }
   c.globalCompositeOperation = 'source-over';
-  c.strokeStyle = 'rgba(90,30,100,.35)'; c.lineWidth = 1.2;
+  c.strokeStyle = 'rgba(0,0,0,.35)'; c.lineWidth = 1.2;
   for (const h of holes) { const a = clamp((now - h.t0) / 260); if (a <= 0) continue; const R = h.R * easeOutBack(a); starPath(c, h.nx * pw, h.ny * ph, R * .88, h.rot); c.lineWidth = R * .22; c.stroke(); }
   return anim;
 }
@@ -399,11 +388,7 @@ function layoutHeart() {
   const { pts, R, s } = heartTargets(hw);
   heart.R = R;
   const tg = pts.map(([x, y]) => ({ x: heart.cx + x * s, y: heart.cy - (y + 2.5) * s }));
-  tg.forEach((p, i) => {
-    const u = clamp((p.y - top) / hh), v = clamp((p.x - (heart.cx - hw / 2)) / hw);
-    const l = Math.round(lerp(74, 55, clamp(u * .8 + v * .2)) / 2) * 2;
-    p.key = (i % 11 === 5) ? '42,100,80' : `${Math.round(lerp(334, 350, u))},100,${l}`;
-  });
+  tg.forEach((p, i) => { p.key = (i % 3 === 1) ? '#bdbdbd' : '#ffffff'; });
   return tg;
 }
 
@@ -488,7 +473,7 @@ titleEl.querySelectorAll('.l1,.l2').forEach(line => {
 });
 
 const pieces = [];
-const COLORS = ['#ff4f8b', '#ffd166', '#7bdff2', '#b388ff', '#ffffff', '#ff9a8b', '#9bf6c4', '#ff6ea0'];
+const COLORS = ['#ffffff', '#ffffff', '#d0d0d0', '#8c8c8c', '#111111', '#555555'];
 function confetti(x, y, n, o = {}) {
   for (let i = 0; i < n; i++) {
     const a = o.angle !== undefined ? o.angle + rand(-o.spread, o.spread) : rand(0, TAU), v = rand(o.min || 350, o.max || 1000);
