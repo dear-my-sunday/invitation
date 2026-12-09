@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#1b0d36">
+<title>펀칭 심리테스트 💗</title>
+<meta property="og:title" content="펀칭 심리테스트 💗">
+<meta property="og:description" content="마음 가는 곳에 별을 뚫어보세요. 결과가 도착했어요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#ff4f8b; --pink2:#ff8fb8; --gold:#ffd166; --cream:#fff4e8; --ink:#2b1650;
+  --font:'Jua','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  --latin:'Fredoka','Jua',system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#0d0618;color:#fff;
+  font-family:var(--font);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+  -webkit-text-size-adjust:100%}
+body{background:radial-gradient(120% 80% at 50% 0%,#3d1a75 0%,#1b0d36 55%,#0d0618 100%)}
+#sky{position:fixed;inset:0;pointer-events:none}
+#sky i{position:absolute;border-radius:50%;background:#fff;opacity:.15;animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.08;transform:scale(.8)}50%{opacity:.7;transform:scale(1.2)}}
+
+/* ---------- TEST SCREEN ---------- */
+#test{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;gap:10px;
+  padding:max(env(safe-area-inset-top),16px) 18px max(env(safe-area-inset-bottom),16px);
+  transition:opacity .7s ease,transform .7s ease}
+#test.out{opacity:0;transform:translateY(-12px);pointer-events:none}
+header{text-align:center;width:100%;max-width:430px;flex:none}
+.badge{display:inline-block;font-family:var(--latin);font-weight:600;font-size:11px;letter-spacing:.18em;
+  color:var(--gold);border:1px solid rgba(255,209,102,.5);border-radius:99px;padding:4px 12px;margin-bottom:8px}
+h1{margin:0;font-size:clamp(25px,7.4vw,32px);font-weight:400;line-height:1.2;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--pink2)}
+header p{margin:8px 0 0;font-size:clamp(13px,3.7vw,15px);line-height:1.5;color:rgba(255,255,255,.72)}
+
+#paperWrap{position:relative;flex:1;min-height:0;width:100%;max-width:430px}
+#paper{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation;cursor:pointer;
+  filter:drop-shadow(0 10px 22px rgba(0,0,0,.5))}
+#paperWrap.scan #paper{animation:scan .45s ease-in-out infinite alternate}
+@keyframes scan{from{filter:drop-shadow(0 10px 22px rgba(0,0,0,.5)) drop-shadow(0 0 4px rgba(255,79,139,.2))}
+  to{filter:drop-shadow(0 10px 22px rgba(0,0,0,.5)) drop-shadow(0 0 22px rgba(255,79,139,.95))}}
+.plabel{position:absolute;pointer-events:none;font-family:var(--latin);font-weight:600;font-size:10px;letter-spacing:.2em;color:rgba(43,22,80,.38)}
+.plabel.tl{left:20px;top:17px}.plabel.br{right:20px;bottom:16px}
+#tapHint{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:6px;pointer-events:none;text-align:center;color:rgba(43,22,80,.5);font-size:clamp(15px,4.4vw,18px);line-height:1.45;
+  transition:opacity .35s}
+#tapHint b{font-weight:400;font-size:34px;color:rgba(255,79,139,.55);animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) scale(1.12)}}
+#tapHint.gone{opacity:0}
+
+.controls{width:100%;max-width:430px;flex:none;display:flex;flex-direction:column;align-items:center;gap:9px}
+#msg{min-height:20px;font-size:14px;color:var(--pink2);text-align:center;transition:opacity .25s}
+.dots{display:flex;gap:6px;align-items:center;height:18px}
+.dots svg{width:17px;height:17px;transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
+.dots svg path{fill:rgba(255,255,255,.14);stroke:rgba(255,255,255,.25);stroke-width:1;transition:fill .25s,stroke .25s}
+.dots svg.on{transform:scale(1.2)}
+.dots svg.on path{fill:var(--gold);stroke:var(--gold)}
+.dots .more{font-family:var(--latin);font-weight:600;font-size:13px;color:var(--gold);margin-left:2px;display:none}
+#go{width:100%;border:0;border-radius:99px;padding:16px 20px;font-family:var(--font);font-size:18px;letter-spacing:.01em;
+  color:#fff;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18);transition:background .3s,transform .15s,box-shadow .3s;
+  touch-action:manipulation}
+#go:disabled{color:rgba(255,255,255,.5)}
+#go.ready{background:linear-gradient(135deg,#ff6ea0,#ff3d7f);box-shadow:0 8px 28px rgba(255,61,127,.55),inset 0 0 0 0 transparent;animation:pulse 1.4s ease-in-out infinite}
+#go.ready:active{transform:scale(.97)}
+@keyframes pulse{50%{box-shadow:0 8px 40px rgba(255,61,127,.9)}}
+
+/* ---------- STAGE (flying stars / heart / title) ---------- */
+#stage{position:fixed;inset:0;pointer-events:none;z-index:5;transition:transform 1.3s cubic-bezier(.22,.9,.25,1)}
+#stage.lift{transform:translateY(var(--ty,0)) scale(var(--k,.6))}
+#stars{position:absolute;inset:0;width:100%;height:100%}
+#title{position:absolute;left:0;right:0;text-align:center;font-family:var(--latin);font-weight:600;color:#fff;
+  text-shadow:0 0 18px rgba(255,79,139,.75),0 3px 0 rgba(120,20,70,.5);line-height:1.08}
+#title .l1{font-size:min(8.2vw,34px);letter-spacing:.02em;white-space:nowrap}
+#title .l2{font-size:min(17vw,70px);margin-top:2px;text-shadow:none;filter:drop-shadow(0 0 14px rgba(255,170,90,.55))}
+#title .l2 span{background:linear-gradient(180deg,#fff2b8,#ffd166 55%,#ff9bbd);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+#title span{display:inline-block;opacity:0;transform:translateY(46px) scale(.5) rotate(8deg)}
+#title.go span{animation:rise .75s cubic-bezier(.2,1.5,.4,1) forwards;animation-delay:calc(var(--i)*55ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+#title .sp{width:.3em}
+
+/* ---------- CONFETTI ---------- */
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+
+/* ---------- INVITATION ---------- */
+#invite{position:fixed;left:0;right:0;bottom:0;z-index:10;transform:translateY(108%);
+  transition:transform 1.25s cubic-bezier(.2,.95,.25,1.04);pointer-events:none}
+#invite.show{transform:none;pointer-events:auto}
+.card{position:relative;max-width:480px;margin:0 auto;max-height:66dvh;max-height:66vh;overflow-y:auto;overscroll-behavior:contain;
+  background:linear-gradient(#fff9f1,#ffeddc);color:var(--ink);border-radius:30px 30px 0 0;padding:0 24px max(env(safe-area-inset-bottom),22px);
+  box-shadow:0 -18px 60px rgba(255,79,139,.35),0 -2px 0 rgba(255,255,255,.6) inset;text-align:center;-webkit-user-select:text;user-select:text}
+@supports(height:1dvh){.card{max-height:66dvh}}
+.perf{height:32px;margin:0 -24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='32' viewBox='0 0 34 32'%3E%3Cpath d='M17 8l2.6 5.4 5.9.8-4.3 4.1 1 5.8L17 21.3l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z' fill='%231b0d36' stroke='%231b0d36' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") repeat-x center/34px 32px;opacity:.9}
+.eyebrow{font-family:var(--latin);font-weight:600;font-size:12px;letter-spacing:.3em;color:var(--pink);margin:6px 0 6px}
+.card h2{margin:0;font-size:clamp(26px,7.4vw,32px);font-weight:400;line-height:1.25}
+.card h2 em{font-style:normal;color:var(--pink)}
+.lead{margin:10px 0 16px;font-size:14px;line-height:1.55;color:rgba(43,22,80,.68)}
+.rows{border-top:2px dashed rgba(43,22,80,.18);text-align:left}
+.row{display:flex;gap:14px;align-items:flex-start;padding:15px 2px;border-bottom:2px dashed rgba(43,22,80,.18)}
+.tag{flex:none;width:86px;font-family:var(--latin);font-weight:600;font-size:11px;letter-spacing:.16em;color:#fff;
+  background:var(--pink);border-radius:99px;text-align:center;padding:6px 0;margin-top:3px}
+.row:nth-child(2) .tag{background:#9b6bff}.row:nth-child(3) .tag{background:#ff9a3c}
+.val b{display:block;font-weight:400;font-size:clamp(18px,5.2vw,21px);line-height:1.3}
+.val small{display:block;margin-top:3px;font-size:13px;line-height:1.45;color:rgba(43,22,80,.62)}
+.sw{display:flex;gap:6px;margin-top:8px}
+.sw i{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7),0 1px 4px rgba(43,22,80,.3)}
+.bye{margin:16px 0 0;font-size:15px;color:var(--ink)}
+.again{margin:8px 0 0;background:none;border:0;font-family:var(--font);font-size:13px;color:rgba(43,22,80,.45);text-decoration:underline;padding:8px;touch-action:manipulation}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+
+<!-- ================= 1. 심리테스트 화면 ================= -->
+<main id="test">
+  <header>
+    <div class="badge">PSYCHOLOGY TEST · No.07</div>
+    <h1>펀칭 <em>심리테스트</em></h1>
+    <p>지금 마음이 가는 곳에 별을 뚫어보세요.<br>뚫는 자리와 개수로 <b style="font-weight:400;color:#fff">당신의 숨은 마음</b>을 읽어드려요.</p>
+  </header>
+
+  <div id="paperWrap">
+    <canvas id="paper"></canvas>
+    <div class="plabel tl">PUNCH CARD ✦ No.07</div>
+    <div class="plabel br">MIND LAB</div>
+    <div id="tapHint"><b>✦</b><span>톡! 톡!<br>마음 가는 곳을 눌러보세요</span></div>
+  </div>
+
+  <div class="controls">
+    <div id="msg">&nbsp;</div>
+    <div class="dots" id="dots"></div>
+    <button id="go" disabled>별을 10개 뚫어주세요</button>
+  </div>
+</main>
+
+<!-- ================= 2~4. 별 → 하트 → 텍스트 ================= -->
+<div id="stage">
+  <canvas id="stars"></canvas>
+  <div id="title" aria-label="HAPPY BIRTHDAY, SH!">
+    <div class="l1">HAPPY BIRTHDAY,</div>
+    <div class="l2">SH!</div>
+  </div>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<!-- ================= 5. 초대장 ================= -->
+<section id="invite" aria-label="초대장">
+  <div class="card">
+    <div class="perf"></div>
+    <div class="eyebrow">YOU'RE INVITED</div>
+    <h2><em>SH</em>의 생일파티에<br>초대합니다 💗</h2>
+    <p class="lead">심리테스트 결과, 당신은<br><b style="font-weight:400;color:var(--pink)">"꼭 와야 하는 사람"</b> 이래요.</p>
+
+    <!-- ✏️ 아래 내용(시간 / 장소 / 드레스코드)을 실제 정보로 바꿔주세요 -->
+    <div class="rows">
+      <div class="row">
+        <div class="tag">TIME</div>
+        <div class="val"><b>12월 20일 (일)<br>오후 6시</b><small>늦지 않게 와주세요!</small></div>
+      </div>
+      <div class="row">
+        <div class="tag">PLACE</div>
+        <div class="val"><b>OO 라운지</b><small>서울시 OO구 OO로 00, 2층</small></div>
+      </div>
+      <div class="row">
+        <div class="tag">DRESS</div>
+        <div class="val"><b>Pink &amp; Black</b><small>핑크 포인트 하나만 넣어주세요</small>
+          <div class="sw"><i style="background:#ff4f8b"></i><i style="background:#1b0d36"></i><i style="background:#fff"></i></div>
+        </div>
+      </div>
+    </div>
+    <!-- ✏️ 여기까지 -->
+
+    <p class="bye">기다리고 있을게요 ✦</p>
+    <button class="again" id="again">처음부터 다시 보기</button>
+  </div>
+</section>
+
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const MIN = 10, MAX = 30;
+const TAU = Math.PI * 2;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const rand = (a, b) => a + Math.random() * (b - a);
+const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const easeOut = t => 1 - Math.pow(1 - t, 3);
+const easeOutBack = t => { const c = 1.9; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+
+/* ---------- 배경 반짝이 ---------- */
+(() => {
+  const sky = $('#sky');
+  for (let i = 0; i < 42; i++) {
+    const s = document.createElement('i'), z = rand(1.5, 3.5);
+    s.style.cssText = `left:${rand(0, 100)}%;top:${rand(0, 100)}%;width:${z}px;height:${z}px;animation-delay:${rand(0, 3)}s;animation-duration:${rand(2.5, 5)}s`;
+    sky.appendChild(s);
+  }
+})();
+
+/* ---------- 캔버스 ---------- */
+const paper = $('#paper'), pctx = paper.getContext('2d');
+const sc = $('#stars'), sctx = sc.getContext('2d');
+const cf = $('#confetti'), cctx = cf.getContext('2d');
+const paperBg = document.createElement('canvas');
+let W, H, DPR, pw, ph;
+
+function starPath(c, x, y, R, rot = 0) {
+  const r = R * .5;
+  c.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const a = rot - Math.PI / 2 + i * Math.PI / 5, d = i % 2 ? r : R;
+    i ? c.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d) : c.moveTo(x + Math.cos(a) * d, y + Math.sin(a) * d);
+  }
+  c.closePath();
+}
+function rrect(c, x, y, w, h, r) {
+  c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
+  c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
+}
+
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = document.documentElement.clientWidth; H = window.innerHeight;
+  for (const c of [sc, cf]) { c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); }
+  const r = paper.parentElement.getBoundingClientRect();
+  pw = r.width; ph = r.height;
+  paper.width = Math.round(pw * DPR); paper.height = Math.round(ph * DPR);
+  paperBg.width = paper.width; paperBg.height = paper.height;
+  const b = paperBg.getContext('2d');
+  b.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const g = b.createLinearGradient(0, 0, pw * .4, ph);
+  g.addColorStop(0, '#fffaf3'); g.addColorStop(1, '#ffe9d6');
+  rrect(b, 0, 0, pw, ph, 26); b.fillStyle = g; b.fill();
+  b.save(); rrect(b, 0, 0, pw, ph, 26); b.clip();
+  b.fillStyle = 'rgba(43,22,80,.09)';
+  for (let y = 44; y < ph - 20; y += 24) for (let x = 24; x < pw - 10; x += 24) { b.beginPath(); b.arc(x, y, 1.1, 0, TAU); b.fill(); }
+  b.restore();
+  b.setLineDash([6, 6]); b.strokeStyle = 'rgba(43,22,80,.16)'; b.lineWidth = 1.3;
+  rrect(b, 10, 10, pw - 20, ph - 20, 19); b.stroke();
+  needPaper = true;
+}
+
+/* ---------- 별 스프라이트 (색별 캐시) ---------- */
+const SPR = 160, SPR_R = 54, sprites = {};
+function sprite(key) {
+  if (sprites[key]) return sprites[key];
+  const c = document.createElement('canvas'); c.width = c.height = SPR;
+  const x = c.getContext('2d'), m = SPR / 2;
+  x.lineJoin = 'round';
+  if (key === 'chip') {
+    starPath(x, m, m, SPR_R * .95, 0); x.fillStyle = '#fff1de'; x.fill();
+    x.strokeStyle = 'rgba(160,110,90,.5)'; x.lineWidth = 3; x.stroke();
+  } else {
+    const [h, s, l] = key.split(',').map(Number);
+    x.shadowColor = `hsla(${h},${s}%,${l}%,.9)`; x.shadowBlur = 26;
+    starPath(x, m, m, SPR_R * .9, 0); x.fillStyle = `hsl(${h},${s}%,${l}%)`; x.lineWidth = 12; x.strokeStyle = x.fillStyle;
+    x.fill(); x.stroke();
+    x.shadowBlur = 0;
+    const g = x.createLinearGradient(m - 40, m - 50, m + 40, m + 50);
+    g.addColorStop(0, `hsl(${h},${s}%,${Math.min(96, l + 20)}%)`); g.addColorStop(1, `hsl(${h},${s}%,${l - 6}%)`);
+    starPath(x, m, m, SPR_R * .9, 0); x.fillStyle = g; x.strokeStyle = g; x.fill(); x.stroke();
+    starPath(x, m, m - 3, SPR_R * .42, 0); x.fillStyle = 'rgba(255,255,255,.35)'; x.fill();
+  }
+  return sprites[key] = c;
+}
+function drawStar(c, key, x, y, R, rot, alpha = 1) {
+  const d = R * SPR / SPR_R;
+  c.save(); c.globalAlpha = alpha; c.translate(x, y); c.rotate(rot);
+  c.drawImage(sprite(key), -d / 2, -d / 2, d, d); c.restore();
+}
+
+/* ---------- 사운드 / 진동 ---------- */
+let actx;
+function snd(kind) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const t = actx.currentTime, n = Math.floor(actx.sampleRate * .09);
+    const buf = actx.createBuffer(1, n, actx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, kind === 'pop' ? 2 : 4);
+    const s = actx.createBufferSource(); s.buffer = buf;
+    const f = actx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = kind === 'pop' ? 900 : 2200; f.Q.value = 1.1;
+    const g = actx.createGain(); g.gain.value = kind === 'pop' ? .5 : .35;
+    s.connect(f); f.connect(g); g.connect(actx.destination); s.start(t);
+    if (kind === 'tick') {
+      const o = actx.createOscillator(), og = actx.createGain();
+      o.frequency.setValueAtTime(220, t); o.frequency.exponentialRampToValueAtTime(70, t + .07);
+      og.gain.setValueAtTime(.25, t); og.gain.exponentialRampToValueAtTime(.001, t + .09);
+      o.connect(og); og.connect(actx.destination); o.start(t); o.stop(t + .1);
+    }
+  } catch (e) {}
+}
+const buzz = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
+
+/* =====================================================
+   1~2. 펀칭 (터치하면 별 구멍)
+   ===================================================== */
+const holes = [], chips = [];
+let needPaper = true, paperAnim = false, locked = false;
+const dotsEl = $('#dots'), go = $('#go'), msg = $('#msg'), hint = $('#tapHint');
+const STAR_D = 'M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.1 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z';
+for (let i = 0; i < MIN; i++) dotsEl.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 24 24"><path d="${STAR_D}" stroke-linejoin="round"/></svg>`);
+dotsEl.insertAdjacentHTML('beforeend', '<span class="more"></span>');
+const dotNodes = [...dotsEl.querySelectorAll('svg')], moreEl = dotsEl.querySelector('.more');
+
+const MSGS = ['오, 첫 구멍! 과감한데요?', '그 자리를 고르다니… 흥미로워요', '점점 속마음이 보여요 👀', '패턴을 읽는 중…',
+  '오… 뭔가 나오는데?', '거의 다 읽혔어요', '이 정도면 꽤 솔직한 사람', '조금만 더요…', '마지막 한 개…!', '분석 준비 완료 ✨'];
+let msgT;
+function say(t) { msg.textContent = t; clearTimeout(msgT); msgT = setTimeout(() => { if (!locked) msg.innerHTML = '&nbsp;'; }, 2600); }
+
+function updateUI() {
+  const n = holes.length;
+  dotNodes.forEach((d, i) => d.classList.toggle('on', i < n));
+  moreEl.style.display = n > MIN ? 'inline' : 'none'; moreEl.textContent = '+' + (n - MIN);
+  if (n >= MIN) { go.disabled = false; go.classList.add('ready'); go.textContent = '결과 확인하기 ✨'; }
+  else { go.textContent = `별을 ${MIN - n}개 더 뚫어주세요`; }
+  if (n === 0) go.textContent = `별을 ${MIN}개 뚫어주세요`;
+}
+
+function punch(e) {
+  if (locked) return;
+  const r = paper.getBoundingClientRect();
+  const R = clamp(pw * .052, 15, 21);
+  let x = clamp(e.clientX - r.left, R + 10, pw - R - 10), y = clamp(e.clientY - r.top, R + 10, ph - R - 10);
+  if (holes.length >= MAX) { say('충분해요! 이제 결과를 확인해볼까요?'); buzz(8); return; }
+  if (holes.some(h => Math.hypot(h.nx * pw - x, h.ny * ph - y) < R * 1.7)) { say('이미 뚫린 자리예요 🙈'); buzz(8); return; }
+  holes.push({ nx: x / pw, ny: y / ph, R, rot: rand(-.3, .3), t0: performance.now() });
+  needPaper = true;
+  chips.push({ x: r.left + x, y: r.top + y, vx: rand(-70, 70), vy: rand(-260, -120), rot: rand(-.5, .5), vr: rand(-6, 6), R: R * .8, t: 0 });
+  hint.classList.add('gone');
+  snd('tick'); buzz(14);
+  say(MSGS[Math.min(holes.length, MSGS.length) - 1]);
+  updateUI();
+}
+paper.addEventListener('pointerdown', e => { e.preventDefault(); punch(e); });
+window.addEventListener('contextmenu', e => e.preventDefault());
+
+function paperDraw(now) {
+  const c = pctx;
+  c.setTransform(DPR, 0, 0, DPR, 0, 0);
+  c.clearRect(0, 0, pw, ph); c.drawImage(paperBg, 0, 0, pw, ph);
+  c.lineJoin = 'round'; c.setLineDash([]);
+  let anim = false;
+  c.globalCompositeOperation = 'destination-out'; c.fillStyle = c.strokeStyle = '#000';
+  for (const h of holes) {
+    const a = (now - h.t0) / 260; let s = 1;
+    if (a < 1) { s = easeOutBack(clamp(a)); anim = true; }
+    const R = h.R * s; starPath(c, h.nx * pw, h.ny * ph, R * .88, h.rot); c.lineWidth = R * .22; c.fill(); c.stroke();
+  }
+  c.globalCompositeOperation = 'source-over';
+  c.strokeStyle = 'rgba(90,30,100,.35)'; c.lineWidth = 1.2;
+  for (const h of holes) { const a = clamp((now - h.t0) / 260); if (a <= 0) continue; const R = h.R * easeOutBack(a); starPath(c, h.nx * pw, h.ny * ph, R * .88, h.rot); c.lineWidth = R * .22; c.stroke(); }
+  return anim;
+}
+
+/* =====================================================
+   3. 결과 확인 → 별이 날아다니다 하트로 조합
+   ===================================================== */
+let flight = null, tNow = 0;
+let heart = { cx: 0, cy: 0, hh: 0, hw: 0 };
+
+function heartTargets(hw) {
+  const s = hw / 32, L = hw / 10.4;         // L : 별 사이 간격(px)
+  const N = 900, P = [];
+  for (let i = 0; i <= N; i++) { const t = i / N * TAU; P.push([16 * Math.pow(Math.sin(t), 3), 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)]); }
+  const cum = [0]; for (let i = 1; i <= N; i++) cum[i] = cum[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]);
+  const total = cum[N], Lu = L / s;
+  let n1 = Math.round(total / Lu); if (n1 % 2) n1++;
+  const out = [];
+  for (let k = 0; k < n1; k++) {
+    const d = k * total / n1; let j = 1; while (cum[j] < d) j++;
+    const f = (d - cum[j - 1]) / (cum[j] - cum[j - 1] || 1);
+    out.push([lerp(P[j - 1][0], P[j][0], f), lerp(P[j - 1][1], P[j][1], f)]);
+  }
+  const inside = (x, y) => { let c = false; for (let i = 0, j = N - 1; i < N; j = i++) { const [xi, yi] = P[i], [xj, yj] = P[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+  const inner = [], rowH = Lu * .866;
+  for (let r = 0, y = -17; y <= 12; y += rowH, r++) {
+    const off = r % 2 ? Lu / 2 : 0;
+    for (let x = off; x <= 17; x += Lu) for (const sx of (x === 0 ? [0] : [x, -x])) {
+      if (!inside(sx, y)) continue;
+      if (out.some(o => Math.hypot(o[0] - sx, o[1] - y) < Lu * .95)) continue;
+      inner.push([sx, y]);
+    }
+  }
+  return { pts: out.concat(inner), R: L * .56, s };
+}
+
+function layoutHeart() {
+  const hw = Math.min(W * .76, 330), hh = hw * 29 / 32;
+  const tEl = $('#title'); tEl.style.top = '0px';
+  const titleH = tEl.offsetHeight, group = hh + 18 + titleH;
+  const top = Math.max(22, (H - group) / 2);
+  heart = { hw, hh, cx: W / 2, cy: top + hh / 2, top };
+  tEl.style.top = (top + hh + 18) + 'px';
+  const { pts, R, s } = heartTargets(hw);
+  heart.R = R;
+  const tg = pts.map(([x, y]) => ({ x: heart.cx + x * s, y: heart.cy - (y + 2.5) * s }));
+  tg.forEach((p, i) => {
+    const u = clamp((p.y - top) / hh), v = clamp((p.x - (heart.cx - hw / 2)) / hw);
+    const l = Math.round(lerp(74, 55, clamp(u * .8 + v * .2)) / 2) * 2;
+    p.key = (i % 11 === 5) ? '42,100,80' : `${Math.round(lerp(334, 350, u))},100,${l}`;
+  });
+  return tg;
+}
+
+function startFlight() {
+  const r = paper.getBoundingClientRect();
+  const starts = holes.map(h => ({ x: r.left + h.nx * pw, y: r.top + h.ny * ph, rot: h.rot, R: h.R }));
+  const tg = layoutHeart();
+  for (let i = tg.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [tg[i], tg[j]] = [tg[j], tg[i]]; }
+  const ocx = W / 2, ocy = H * .46;
+  const parts = tg.map((t, i) => {
+    const user = i < starts.length;
+    let st;
+    if (user) st = starts[i];
+    else {
+      const side = Math.floor(rand(0, 4)), m = 60;
+      st = side === 0 ? { x: rand(0, W), y: -m } : side === 1 ? { x: rand(0, W), y: H + m } : side === 2 ? { x: -m, y: rand(0, H) } : { x: W + m, y: rand(0, H) };
+      st.rot = rand(0, TAU); st.R = heart.R * .7;
+    }
+    const p = {
+      sx: st.x, sy: st.y, srot: st.rot, sR: st.R, tx: t.x, ty: t.y, key: t.key,
+      delay: user ? i * .012 : rand(.15, 1.1),
+      A: rand(.16, .5) * W, B: rand(.14, .36) * H, a0: rand(0, TAU), w: rand(1.9, 3.4) * (Math.random() < .5 ? -1 : 1), ph: rand(0, TAU),
+      spin: rand(3, 8) * (Math.random() < .5 ? -1 : 1), ts: 2.5 + rand(0, .8), dur: rand(.85, 1.15), bend: rand(40, 110) * (Math.random() < .5 ? -1 : 1), ocx, ocy
+    };
+    const [px, py] = orbit(p, p.ts); p.px = px; p.py = py;
+    p.end = p.ts + p.dur; return p;
+  });
+  flight = { t0: null, parts, tAll: Math.max(...parts.map(p => p.end)) };
+  $('#test').classList.add('out');
+}
+function orbit(p, t) {
+  const tt = Math.max(0, t - p.delay);
+  const ox = p.ocx + p.A * Math.cos(p.a0 + p.w * tt) * (1 + .2 * Math.sin(1.7 * tt + p.ph));
+  const oy = p.ocy + p.B * Math.sin(p.a0 * 1.3 + p.w * tt * 1.15) * (1 + .2 * Math.cos(1.3 * tt + p.ph));
+  const b = easeOut(clamp(tt / .9));
+  return [lerp(p.sx, ox, b), lerp(p.sy, oy, b)];
+}
+function beat(t) {
+  const p = (t % 1.25) / 1.25, g = (x, c, w) => Math.exp(-Math.pow((x - c) / w, 2));
+  return 1 + .075 * (g(p, .08, .05) + .65 * g(p, .27, .06));
+}
+
+function drawFlight(ms) {
+  if (!flight) return;
+  if (flight.t0 === null) flight.t0 = ms;
+  const t = (ms - flight.t0) / 1000, F = flight;
+  const done = t >= F.tAll, b = done ? beat(t - F.tAll) : 1;
+  if (done && !F.finished) { F.finished = true; onHeartDone(); }
+  for (const p of F.parts) {
+    let x, y, rot, R, alpha = 1;
+    if (t < p.ts) {
+      [x, y] = orbit(p, t);
+      const tt = Math.max(0, t - p.delay);
+      rot = p.srot + p.spin * tt; R = lerp(p.sR, heart.R, easeOut(clamp(tt))) * (.85 + .25 * Math.sin(tt * 3 + p.ph));
+    } else {
+      const u = clamp((t - p.ts) / p.dur), e = easeInOut(u);
+      const dx = p.tx - p.px, dy = p.ty - p.py, len = Math.hypot(dx, dy) || 1;
+      const sw = Math.sin(Math.PI * u) * p.bend;
+      x = p.px + dx * e - dy / len * sw; y = p.py + dy * e + dx / len * sw;
+      rot = (p.srot + p.spin * (p.ts - p.delay)) * (1 - e);
+      R = heart.R * (1 + .0 * e);
+      if (u >= 1) R *= 1 + .3 * Math.max(0, 1 - (t - p.end) / .3) * Math.sin(Math.PI * clamp((t - p.end) / .3));
+    }
+    if (done) { x = heart.cx + (x - heart.cx) * b; y = heart.cy + (y - heart.cy) * b; R *= b; }
+    drawStar(sctx, p.key, x, y, R, rot, alpha);
+  }
+}
+
+/* =====================================================
+   4. HAPPY BIRTHDAY, SH! + 컨페티
+   ===================================================== */
+const titleEl = $('#title');
+let li = 0;
+titleEl.querySelectorAll('.l1,.l2').forEach(line => {
+  const txt = line.textContent; line.textContent = '';
+  for (const ch of txt) {
+    const s = document.createElement('span');
+    if (ch === ' ') { s.className = 'sp'; s.innerHTML = '&nbsp;'; s.style.opacity = 1; s.style.transform = 'none'; }
+    else { s.textContent = ch; s.style.setProperty('--i', li++); }
+    line.appendChild(s);
+  }
+});
+
+const pieces = [];
+const COLORS = ['#ff4f8b', '#ffd166', '#7bdff2', '#b388ff', '#ffffff', '#ff9a8b', '#9bf6c4', '#ff6ea0'];
+function confetti(x, y, n, o = {}) {
+  for (let i = 0; i < n; i++) {
+    const a = o.angle !== undefined ? o.angle + rand(-o.spread, o.spread) : rand(0, TAU), v = rand(o.min || 350, o.max || 1000);
+    pieces.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, w: rand(6, 12), h: rand(4, 8), rot: rand(0, TAU), vr: rand(-10, 10),
+      c: COLORS[Math.floor(Math.random() * COLORS.length)], shape: Math.floor(rand(0, 4)), ph: rand(0, TAU), fl: rand(6, 14), age: 0 });
+  }
+}
+function drawConfetti(dt) {
+  cctx.setTransform(DPR, 0, 0, DPR, 0, 0); cctx.clearRect(0, 0, W, H);
+  for (let i = pieces.length - 1; i >= 0; i--) {
+    const p = pieces[i]; p.age += dt;
+    const drag = Math.exp(-1.7 * dt); p.vx *= drag; p.vy = p.vy * drag + 620 * dt; p.vx += Math.sin(p.age * 3 + p.ph) * 18 * dt * 60 * .1;
+    p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+    if (p.y > H + 30 || p.age > 7) { pieces.splice(i, 1); continue; }
+    const flip = Math.cos(p.age * p.fl + p.ph);
+    cctx.save(); cctx.translate(p.x, p.y); cctx.rotate(p.rot); cctx.scale(1, flip); cctx.fillStyle = p.c;
+    if (p.shape === 0) cctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+    else if (p.shape === 1) { cctx.beginPath(); cctx.arc(0, 0, p.h * .6, 0, TAU); cctx.fill(); }
+    else if (p.shape === 2) { starPath(cctx, 0, 0, p.w * .7, 0); cctx.fill(); }
+    else { cctx.fillRect(-p.w, -1.5, p.w * 2, 3); }
+    cctx.restore();
+  }
+}
+let drizzle = 0;
+
+function onHeartDone() {
+  setTimeout(() => titleEl.classList.add('go'), 250);
+  setTimeout(() => {
+    snd('pop'); buzz([30, 40, 30]);
+    const o = { x: heart.cx, y: heart.top + heart.hh + 40 };
+    confetti(o.x, o.y, 110, { angle: -Math.PI / 2, spread: 1.1, min: 500, max: 1250 });
+    confetti(0, H * .72, 60, { angle: -Math.PI / 3, spread: .35, min: 700, max: 1300 });
+    confetti(W, H * .72, 60, { angle: -Math.PI * 2 / 3, spread: .35, min: 700, max: 1300 });
+    setTimeout(() => { snd('pop'); confetti(W / 2, H * .5, 90, { min: 300, max: 900 }); }, 380);
+    drizzle = 3.2;
+  }, 1450);
+  setTimeout(showInvite, 3900);
+}
+
+/* =====================================================
+   5. 초대장 올라오기
+   ===================================================== */
+function showInvite() {
+  const inv = $('#invite'), card = inv.querySelector('.card');
+  const cardTop = H - card.offsetHeight;
+  const topPad = Math.max(18, parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sat')) || 0) + 14;
+  const gTop = heart.top, gBot = parseFloat(titleEl.style.top) + titleEl.offsetHeight;
+  const span = gBot - gTop, avail = cardTop - topPad - 12;
+  const k = clamp(avail / span, .36, .62);
+  const hy = heart.cy;                      // transform-origin Y
+  const ty = topPad - hy - (gTop - hy) * k;
+  const st = $('#stage');
+  st.style.transformOrigin = `50% ${hy}px`; st.style.setProperty('--k', k); st.style.setProperty('--ty', ty + 'px');
+  st.classList.add('lift'); inv.classList.add('show');
+  setTimeout(() => { snd('pop'); confetti(W / 2, H * .55, 50, { angle: -Math.PI / 2, spread: .9, min: 500, max: 900 }); }, 500);
+}
+
+/* =====================================================
+   결과 확인 버튼
+   ===================================================== */
+go.addEventListener('click', () => {
+  if (locked || holes.length < MIN) return;
+  locked = true; go.disabled = true; go.classList.remove('ready'); go.style.animation = 'none';
+  $('#paperWrap').classList.add('scan');
+  buzz(20); snd('pop');
+  let d = 0; go.textContent = '마음을 분석 중';
+  const iv = setInterval(() => { go.textContent = '마음을 분석 중' + '.'.repeat(++d % 4); }, 260);
+  msg.textContent = '두근두근…'; clearTimeout(msgT);
+  setTimeout(() => { clearInterval(iv); startFlight(); }, 1100);
+});
+$('#again').addEventListener('click', () => location.reload());
+
+/* ---------- 메인 루프 ---------- */
+let last = 0;
+function frame(ms) {
+  const dt = Math.min(.05, (ms - last) / 1000 || .016); last = ms;
+  if (needPaper || paperAnim) { paperAnim = paperDraw(ms); needPaper = false; }
+  sctx.setTransform(DPR, 0, 0, DPR, 0, 0); sctx.clearRect(0, 0, W, H);
+  for (let i = chips.length - 1; i >= 0; i--) {         // 뚫린 종이 조각
+    const c = chips[i]; c.t += dt; c.vy += 1500 * dt; c.x += c.vx * dt; c.y += c.vy * dt; c.rot += c.vr * dt;
+    if (c.y > H + 40) { chips.splice(i, 1); continue; }
+    drawStar(sctx, 'chip', c.x, c.y, c.R, c.rot, clamp(1.6 - c.t));
+  }
+  drawFlight(ms);
+  if (drizzle > 0) { drizzle -= dt; for (let i = 0; i < 2; i++) { confetti(rand(0, W), -10, 1, { angle: Math.PI / 2, spread: .5, min: 40, max: 260 }); } }
+  drawConfetti(dt);
+  requestAnimationFrame(frame);
+}
+
+let rz; window.addEventListener('resize', () => { if (flight) return; clearTimeout(rz); rz = setTimeout(resize, 120); });
+resize(); updateUI();
+(document.fonts && document.fonts.ready || Promise.resolve()).then(() => { if (!flight) resize(); });
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
