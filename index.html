@@ -21,9 +21,7 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 
 /* 타이틀 폰트: assets/fonts/ 에 파일을 넣으면 적용돼요 (없으면 Playfair Display 이탤릭으로 대체) */
 @font-face{font-family:'Relationship of Melodrame';font-display:swap;
-  src:url(assets/fonts/relationship-of-melodrame.woff2) format('woff2'),
-      url(assets/fonts/relationship-of-melodrame.otf) format('opentype'),
-      url(assets/fonts/relationship-of-melodrame.ttf) format('truetype')}
+  src:url(assets/fonts/relationship-of-melodrame.ttf) format('truetype')}
 /* ---------- 배경 반짝이 ---------- */
 #sky{position:fixed;inset:0;pointer-events:none}
 #sky i{position:absolute;border-radius:50%;background:#fff;opacity:.15;animation:tw 3s ease-in-out infinite}
@@ -32,7 +30,7 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 /* ---------- HAPPY BIRTHDAY, SH! ---------- */
 #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:0 16px 6vh;pointer-events:none;z-index:5}
 #title{text-align:center;font-family:'Relationship of Melodrame','Playfair Display',Georgia,serif;font-style:normal;font-weight:400;color:#fff;line-height:1.05;transform-origin:50% 0;
-  transition:transform 1.3s cubic-bezier(.22,.9,.25,1)}
+  transition:transform .9s steps(6,end)}
 #title .l1{font-size:min(12.5vw,54px);letter-spacing:0;white-space:nowrap}
 #title .l2{font-size:min(46vw,200px);margin-top:.02em;letter-spacing:0}
 #title span{display:inline-block;opacity:0;transform:translateY(60px) scale(.4) rotate(10deg)}
@@ -45,27 +43,29 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 /* ---------- CONFETTI ---------- */
 #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
 
-/* ---------- INVITATION ---------- */
-#invite{position:fixed;left:0;right:0;bottom:max(env(safe-area-inset-bottom),12px);z-index:10;transform:translateY(115%);
-  transition:transform 1.25s cubic-bezier(.2,.95,.25,1.04);pointer-events:none;display:flex;justify-content:center}
-#invite.show{transform:none;pointer-events:auto}
-.card{position:relative;width:min(94vw,calc(70vh * 2 / 3));aspect-ratio:2/3;container-type:inline-size;
-  background:url(assets/5.webp) center/100% 100% no-repeat;filter:drop-shadow(0 10px 22px rgba(0,0,0,.6));
-  color:#111;text-align:center;-webkit-user-select:text;user-select:text}
-@supports(height:1dvh){.card{width:min(94vw,calc(70dvh * 2 / 3))}}
-.inner{position:absolute;left:21%;right:21%;top:20%;bottom:19%;display:flex;flex-direction:column;justify-content:center}
-.eyebrow{font-family:var(--latin);font-weight:600;font-size:3.1cqw;letter-spacing:.3em;margin:0 0 1.2cqw}
-.card h2{margin:0;font-size:6cqw;font-weight:400;line-height:1.25}
-.lead{margin:1.2cqw 0 1.8cqw;font-size:3.1cqw;line-height:1.5;color:rgba(0,0,0,.62)}
+/* ---------- 봉투 + 초대장 (스톱모션) ---------- */
+#env{position:fixed;z-index:8;visibility:hidden;will-change:transform;pointer-events:none}
+#env .env-img{position:absolute;inset:0;width:100%;height:100%;display:block}
+#env .cardclip{position:absolute;inset:0;clip-path:polygon(0% 0%,100% 0%,97.33% 40.51%,92.69% 40.51%,89.13% 41.08%,85.56% 42.65%,82.89% 44.22%,80.21% 46.22%,77.54% 47.93%,73.98% 49.07%,70.41% 50.50%,66.40% 51.64%,63.28% 52.64%,60.61% 54.07%,57.04% 54.92%,53.48% 55.63%,49.91% 55.78%,46.35% 55.63%,43.67% 54.92%,40.55% 54.42%,37.88% 53.50%,35.20% 52.07%,31.19% 51.07%,27.63% 50.50%,24.51% 49.64%,20.94% 47.93%,17.83% 45.65%,15.15% 43.58%,12.48% 41.94%,8.91% 40.94%,2.67% 40.51%)}
+#env .cardmv{position:absolute;left:19%;width:62%;top:0;will-change:transform}
+#env .cardmv img{width:100%;display:block;box-shadow:0 0 18px rgba(0,0,0,.5)}
+#sheet{position:fixed;z-index:9;visibility:hidden;aspect-ratio:900/1184;container-type:inline-size;color:#111;text-align:center;
+  background:url(assets/card.webp) center/100% 100% no-repeat;filter:drop-shadow(0 10px 24px rgba(0,0,0,.65));will-change:transform;-webkit-user-select:text;user-select:text}
+#sheet .inner{position:absolute;left:10%;right:10%;top:8%;bottom:7%;display:flex;flex-direction:column;justify-content:center}
+.st{visibility:hidden}.st.on{visibility:visible}
+.eyebrow{font-family:var(--latin);font-weight:600;font-size:3cqw;letter-spacing:.32em;margin:0 0 1cqw}
+.script{font-family:'Relationship of Melodrame','Playfair Display',Georgia,serif;font-size:12.5cqw;line-height:1;margin:.5cqw 0 1cqw;white-space:nowrap}
+.script .w{display:inline-block}
+.ko{margin:0;font-size:5.4cqw;font-weight:400;line-height:1.25}
+.lead{margin:1.6cqw 0 2.2cqw;font-size:3.1cqw;line-height:1.5;color:rgba(0,0,0,.62)}
 .rows{border-top:.5cqw dashed rgba(0,0,0,.25);text-align:left}
-.row{display:flex;gap:2.4cqw;align-items:center;padding:1.6cqw 0;border-bottom:.5cqw dashed rgba(0,0,0,.25)}
-.tag{flex:none;width:14cqw;font-family:var(--latin);font-weight:600;font-size:2.3cqw;letter-spacing:.12em;color:#fff;
-  background:#111;border-radius:99px;text-align:center;padding:1.3cqw 0}
-.val b{display:block;font-weight:400;font-size:4cqw;line-height:1.25}
-.val small{display:block;margin-top:.4cqw;font-size:2.8cqw;line-height:1.4;color:rgba(0,0,0,.58)}
+.row{display:flex;gap:3cqw;align-items:center;padding:2cqw 0;border-bottom:.5cqw dashed rgba(0,0,0,.25)}
+.tag{flex:none;width:15cqw;font-family:var(--latin);font-weight:600;font-size:2.5cqw;letter-spacing:.12em;color:#fff;background:#111;border-radius:99px;text-align:center;padding:1.3cqw 0}
+.val b{display:block;font-weight:400;font-size:4.6cqw;line-height:1.25}
+.val small{display:block;margin-top:.4cqw;font-size:3cqw;line-height:1.4;color:rgba(0,0,0,.58)}
 .sw{display:flex;gap:1.4cqw;margin-top:1.2cqw}
 .sw i{width:4cqw;height:4cqw;border-radius:50%;box-shadow:inset 0 0 0 .5cqw rgba(255,255,255,.7),0 0 0 1px rgba(0,0,0,.35)}
-.bye{margin:1.8cqw 0 0;font-size:3.3cqw}
+.bye{margin:2.4cqw 0 0;font-size:3.6cqw}
 .again{margin:0;background:none;border:0;font-family:var(--font);font-size:3cqw;color:rgba(0,0,0,.45);text-decoration:underline;padding:1.5cqw;touch-action:manipulation}
 </style>
 </head>
@@ -82,36 +82,41 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 
 <canvas id="confetti"></canvas>
 
-<!-- ================= 2. 초대장 ================= -->
-<section id="invite" aria-label="초대장">
-  <div class="card">
-    <div class="inner">
-      <div class="eyebrow">YOU'RE INVITED</div>
-      <h2>SH의 생일파티에<br>초대합니다</h2>
-      <p class="lead">맛있는 거 먹고, 신나게 놀아요.<br><b style="font-weight:400;color:#000;text-decoration:underline">꼭 와주세요!</b></p>
+<!-- ================= 2. 레이스 봉투 ================= -->
+<div id="env" aria-hidden="true">
+  <img class="env-img" src="assets/envelope.webp" alt="">
+  <div class="cardclip"><div class="cardmv" id="cardmv"><img src="assets/card.webp" alt=""></div></div>
+</div>
 
-      <!-- ✏️ 아래 내용(시간 / 장소 / 드레스코드)을 실제 정보로 바꿔주세요 -->
-      <div class="rows">
-        <div class="row">
-          <div class="tag">TIME</div>
-          <div class="val"><b>12월 20일 (일)<br>오후 6시</b><small>늦지 않게 와주세요!</small></div>
-        </div>
-        <div class="row">
-          <div class="tag">PLACE</div>
-          <div class="val"><b>OO 라운지</b><small>서울시 OO구 OO로 00, 2층</small></div>
-        </div>
-        <div class="row">
-          <div class="tag">DRESS</div>
-          <div class="val"><b>Black &amp; White</b><small>블랙 또는 화이트로 맞춰주세요</small>
-            <div class="sw"><i style="background:#0a0a0a"></i><i style="background:#fff"></i><i style="background:#9a9a9a"></i></div>
-          </div>
+<!-- ================= 3. 초대장 ================= -->
+<section id="sheet" aria-label="초대장">
+  <div class="inner">
+    <div class="eyebrow st">YOU'RE INVITED</div>
+    <div class="script"><span class="w st">SH's</span> <span class="w st">Birthday</span> <span class="w st">Party</span></div>
+    <p class="ko st">SH의 생일파티에 초대합니다</p>
+    <p class="lead st">맛있는 거 먹고, 신나게 놀아요.<br><b style="font-weight:400;color:#000;text-decoration:underline">꼭 와주세요!</b></p>
+
+    <!-- ✏️ 아래 내용(시간 / 장소 / 드레스코드)을 실제 정보로 바꿔주세요 -->
+    <div class="rows">
+      <div class="row st">
+        <div class="tag">TIME</div>
+        <div class="val"><b>12월 20일 (일) 오후 6시</b><small>늦지 않게 와주세요!</small></div>
+      </div>
+      <div class="row st">
+        <div class="tag">PLACE</div>
+        <div class="val"><b>OO 라운지</b><small>서울시 OO구 OO로 00, 2층</small></div>
+      </div>
+      <div class="row st">
+        <div class="tag">DRESS</div>
+        <div class="val"><b>Black &amp; White</b><small>블랙 또는 화이트로 맞춰주세요</small>
+          <div class="sw"><i style="background:#0a0a0a"></i><i style="background:#fff"></i><i style="background:#9a9a9a"></i></div>
         </div>
       </div>
-      <!-- ✏️ 여기까지 -->
-
-      <p class="bye">기다리고 있을게요 ✦</p>
-      <button class="again" id="again">처음부터 다시 보기</button>
     </div>
+    <!-- ✏️ 여기까지 -->
+
+    <p class="bye st">기다리고 있을게요 ✦</p>
+    <div class="st"><button class="again" id="again">처음부터 다시 보기</button></div>
   </div>
 </section>
 
@@ -216,16 +221,58 @@ setTimeout(() => {
 }, 1900);
 
 let revealed = false;
-setTimeout(() => {
-  const inv = $('#invite'), card = inv.querySelector('.card');
-  const cardTop = H - card.offsetHeight - 12;
-  const topPad = 24, r = titleEl.getBoundingClientRect();
-  const k = clamp((cardTop - topPad - 14) / r.height, .35, .62);
-  const ty = topPad - r.top;
-  titleEl.style.transform = `translateY(${ty}px) scale(${k})`;
-  inv.classList.add('show');
-  setTimeout(() => { confetti(W / 2, H * .55, 50, { angle: -Math.PI / 2, spread: .9, min: 500, max: 900 }); revealed = true; }, 600);
-}, 4400);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const jit = n => (Math.random() * 2 - 1) * n;
+/* 스톱모션: 프레임을 뚝뚝 끊어서 적용 */
+async function frames(list, dt, apply) { for (const f of list) { apply(f); await sleep(dt()); } }
+
+async function sequence() {
+  const envEl = $('#env'), mv = $('#cardmv'), sheet = $('#sheet');
+  /* --- 레이아웃 계산 --- */
+  const topPad = 22, r = titleEl.getBoundingClientRect();
+  const k = .46, tBottom = topPad + r.height * k;
+  titleEl.style.transform = `translateY(${topPad - r.top}px) scale(${k})`;       // 타이틀이 위로 (6단계)
+  const aTop = tBottom + 12, aBot = H - 14, aH = aBot - aTop;
+  const ew = Math.min(W * .9, aH / 1.2495), eh = ew * 1402 / 1122;
+  const eL = (W - ew) / 2, eT = aTop + (aH - eh) / 2;
+  Object.assign(envEl.style, { left: eL + 'px', top: eT + 'px', width: ew + 'px', height: eh + 'px' });
+  const cw = ew * .62;
+  const yHide = eh * .57, yOut = -Math.min(eh * .11, eT - aTop);                   // 카드 y (봉투 안 / 밖)
+  const setEnv = (dy, rot = 0) => envEl.style.transform = `translateY(${dy}px) rotate(${rot}deg)`;
+  const setCard = (y, rot = 0, dx = 0) => mv.style.transform = `translate(${dx}px,${y}px) rotate(${rot}deg)`;
+  const dy0 = H - eT + 20;
+  setEnv(dy0); setCard(yHide); envEl.style.visibility = 'visible';
+  await sleep(1000);
+
+  /* --- 1. 봉투가 아래에서 뚝뚝 올라옴 --- */
+  await frames([1, .72, .46, .24, .09, 0], () => 120 + rand(0, 60), f => setEnv(dy0 * f, f ? jit(1.6) : 0));
+  await sleep(900);
+
+  /* --- 2. 카드가 봉투 속에서 뚝, 뚝, 뚝 올라옴 --- */
+  await frames([0, .12, .3, .36, .55, .62, .83, 1], () => 140 + rand(0, 140), f => setCard(yHide + (yOut - yHide) * f, f && f < 1 ? jit(1.1) : 0, f && f < 1 ? jit(3) : 0));
+  await sleep(850);
+
+  /* --- 3. 카드를 뽑아서 가운데로, 봉투는 아래로 떨어짐 --- */
+  const sw = Math.min(W * .94, aH / (1184 / 900)), sh = sw * 1184 / 900;
+  const sL = (W - sw) / 2, sT = aTop + (aH - sh) / 2 + 4;
+  const fromL = eL + ew * .19, fromT = eT + yOut;
+  Object.assign(sheet.style, { left: fromL + 'px', top: fromT + 'px', width: cw + 'px', visibility: 'visible' });
+  sheet.querySelector('.inner').style.opacity = 0;
+  mv.style.visibility = 'hidden';
+  await frames([.25, .5, .75, 1], () => 130 + rand(0, 70), f => {
+    const e = f * f * (3 - 2 * f);
+    Object.assign(sheet.style, { left: fromL + (sL - fromL) * e + 'px', top: fromT + (sT - fromT) * e + 'px', width: cw + (sw - cw) * e + 'px' });
+    setEnv((H - eT + 40) * f * f, jit(1.8) * f);
+  });
+  envEl.style.visibility = 'hidden';
+  sheet.querySelector('.inner').style.opacity = 1;
+  await sleep(500);
+
+  /* --- 4. 초대 문구가 한 덩어리씩 뚝뚝 나타남 --- */
+  for (const el of sheet.querySelectorAll('.st')) { el.classList.add('on'); await sleep(el.classList.contains('w') ? 320 : 420); }
+  revealed = true;
+}
+setTimeout(sequence, 4400);
 
 /* 초대장이 나온 뒤엔 화면을 톡 누를 때마다 폭죽 */
 window.addEventListener('pointerdown', e => {
