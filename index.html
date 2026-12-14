@@ -44,9 +44,9 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 #env{position:fixed;z-index:8;visibility:hidden;will-change:transform;pointer-events:none}
 #env .env-img{position:absolute;inset:0;width:100%;height:100%;display:block}
 #env .cardclip{position:absolute;inset:0;clip-path:polygon(0% 0%,100% 0%,97.33% 40.51%,92.69% 40.51%,89.13% 41.08%,85.56% 42.65%,82.89% 44.22%,80.21% 46.22%,77.54% 47.93%,73.98% 49.07%,70.41% 50.50%,66.40% 51.64%,63.28% 52.64%,60.61% 54.07%,57.04% 54.92%,53.48% 55.63%,49.91% 55.78%,46.35% 55.63%,43.67% 54.92%,40.55% 54.42%,37.88% 53.50%,35.20% 52.07%,31.19% 51.07%,27.63% 50.50%,24.51% 49.64%,20.94% 47.93%,17.83% 45.65%,15.15% 43.58%,12.48% 41.94%,8.91% 40.94%,2.67% 40.51%)}
-#env .cardmv{position:absolute;left:19%;width:62%;top:0;will-change:transform}
-#env .cardmv img{width:100%;display:block;box-shadow:0 0 18px rgba(0,0,0,.5)}
-#sheet{position:fixed;transition:none;z-index:9;visibility:hidden;aspect-ratio:900/1184;container-type:inline-size;color:#111;text-align:center;
+#env .cardmv{position:absolute;left:8%;width:84%;top:0;will-change:transform}
+#env .cardmv img{width:100%;aspect-ratio:4/5;object-fit:fill;display:block;box-shadow:0 0 18px rgba(0,0,0,.5)}
+#sheet{position:fixed;transition:none;z-index:9;visibility:hidden;aspect-ratio:4/5;container-type:inline-size;color:#111;text-align:center;
   background:url(assets/card.webp) center/100% 100% no-repeat;filter:drop-shadow(0 10px 24px rgba(0,0,0,.65));will-change:transform;-webkit-user-select:text;user-select:text}
 #sheet .inner{position:absolute;left:10%;right:10%;top:8%;bottom:7%;display:flex;flex-direction:column;justify-content:center}
 .st{opacity:0;transform:translateY(8px);transition:opacity .7s ease,transform .7s ease}.st.on{opacity:1;transform:none}
@@ -173,7 +173,7 @@ async function sequence() {
   const ew = Math.min(W * .9, aH / 1.2495), eh = ew * 1402 / 1122;
   const eL = (W - ew) / 2, eT = aTop + (aH - eh) / 2;
   Object.assign(envEl.style, { left: eL + 'px', top: eT + 'px', width: ew + 'px', height: eh + 'px' });
-  const cw = ew * .62;
+  const cw = ew * .84;
   const yHide = eh * .57, yOut = -Math.min(eh * .11, eT - aTop);                   // 카드 y (봉투 안 / 밖)
   const setEnv = (dy, rot = 0) => envEl.style.transform = `translateY(${dy}px) rotate(${rot}deg)`;
   const setCard = (y, rot = 0, dx = 0) => mv.style.transform = `translate(${dx}px,${y}px) rotate(${rot}deg)`;
@@ -192,9 +192,9 @@ async function sequence() {
   await sleep(850);
 
   /* --- 3. 카드를 뽑아서 가운데로, 봉투는 아래로 (부드럽게) --- */
-  const sw = Math.min(W * .94, aH / (1184 / 900)), sh = sw * 1184 / 900;
+  const sw = Math.min(W * .94, aH * .8), sh = sw / .8;
   const sL = (W - sw) / 2, sT = aTop + (aH - sh) / 2 + 4;
-  const fromL = eL + ew * .19, fromT = eT + yOut;
+  const fromL = eL + ew * .08, fromT = eT + yOut;
   Object.assign(sheet.style, { left: fromL + 'px', top: fromT + 'px', width: cw + 'px', visibility: 'visible' });
   sheet.querySelector('.inner').style.opacity = 0;
   mv.style.visibility = 'hidden';
