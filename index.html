@@ -9,11 +9,11 @@
 <meta property="og:description" content="SH의 생일파티에 초대합니다">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Fredoka:wght@500;600&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --font:'Jua','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
-  --latin:'Fredoka','Jua',system-ui,sans-serif;
+  --font:'Noto Serif KR','Apple SD Gothic Neo','Malgun Gothic',serif;
+  --latin:'Playfair Display',Georgia,serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#711c20;color:#fff;
@@ -23,27 +23,28 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 @font-face{font-family:'Relationship of Melodrame';font-display:swap;
   src:url(assets/fonts/relationship-of-melodrame.ttf) format('truetype')}
 /* ---------- 배경: 와인색 천 질감 ---------- */
+#app{position:fixed;top:0;bottom:0;left:50%;width:min(100vw,430px);transform:translateX(-50%);overflow:hidden}
 #bg{position:fixed;inset:0;pointer-events:none;
   background:
-   linear-gradient(160deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,0) 18%,rgba(0,0,0,.10) 34%,rgba(255,255,255,.05) 52%,rgba(0,0,0,.12) 70%,rgba(255,255,255,.06) 88%,rgba(0,0,0,.1) 100%),
-   #711c20}
+   linear-gradient(160deg,rgba(255,255,255,.05) 0%,rgba(255,255,255,0) 16%,rgba(0,0,0,.12) 38%,rgba(255,255,255,.03) 55%,rgba(0,0,0,.14) 75%,rgba(255,255,255,.05) 92%),
+   #6a171b}
 #bg::after{content:"";position:absolute;inset:0;opacity:.22;mix-blend-mode:soft-light;
   background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 
 /* ---------- Happy Birthday ---------- */
-#title{position:fixed;z-index:5;top:0;left:50%;width:min(100vw,430px);transform:translateX(-50%);pointer-events:none}
+#title{position:absolute;z-index:5;top:0;left:0;width:100%;pointer-events:none}
 #title svg{display:block;width:100%;height:auto;overflow:hidden}
 .rv{opacity:0;transform:translateY(16px);transition:opacity 1.3s ease,transform 1.3s cubic-bezier(.2,.8,.3,1)}
 .go .rv{opacity:1;transform:none}
 .tw{transform-box:fill-box;transform-origin:center;animation:tw 2.6s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:.35;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
-#foot{position:fixed;z-index:5;left:0;right:0;bottom:34px;display:flex;flex-direction:column;align-items:center;gap:7px;pointer-events:none;
+#foot{position:absolute;z-index:5;left:0;right:0;bottom:34px;display:flex;flex-direction:column;align-items:center;gap:7px;pointer-events:none;
   font-family:'Relationship of Melodrame','Playfair Display',Georgia,serif;font-size:12px;color:#ccc;opacity:0;transition:opacity 1.2s ease}
 #foot.go{opacity:1}#foot.off{opacity:0;transition:opacity .8s ease}
 #foot svg{width:22px;height:22px}
 
 /* ---------- 봉투 + 초대장 ---------- */
-#env{position:fixed;z-index:8;visibility:hidden;will-change:transform;pointer-events:none}
+#env{position:absolute;z-index:8;visibility:hidden;will-change:transform;pointer-events:none}
 #env .env-img{position:absolute;inset:0;width:100%;height:100%;display:block}
 #env .back{clip-path:polygon(0% 0%,100% 0%,100.00% 39.94%,97.33% 39.94%,92.69% 39.94%,89.13% 40.51%,85.56% 42.08%,82.89% 43.65%,80.21% 45.65%,77.54% 47.36%,73.98% 48.50%,70.41% 49.93%,66.40% 51.07%,63.28% 52.07%,60.61% 53.50%,57.04% 54.35%,53.48% 55.06%,49.91% 55.21%,46.35% 55.06%,43.67% 54.35%,40.55% 53.85%,37.88% 52.92%,35.20% 51.50%,31.19% 50.50%,27.63% 49.93%,24.51% 49.07%,20.94% 47.36%,17.83% 45.08%,15.15% 43.01%,12.48% 41.37%,8.91% 40.37%,2.67% 39.94%,0.00% 39.94%)}
 #env .front{position:absolute;inset:0;filter:drop-shadow(0 0 2.5px rgba(0,0,0,.75)) drop-shadow(0 0 7px rgba(0,0,0,.35))}
@@ -52,7 +53,7 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 #env .cardmv{position:absolute;left:8%;width:84%;top:0;will-change:transform}
 #env .cardmv{container-type:inline-size}
 #env .cardmv img{width:100%;aspect-ratio:4/5;object-fit:fill;display:block;box-shadow:0 0 18px rgba(0,0,0,.5)}
-#sheet{position:fixed;transition:none;z-index:9;visibility:hidden;aspect-ratio:4/5;container-type:inline-size;color:#111;text-align:center;
+#sheet{position:absolute;transition:none;z-index:9;visibility:hidden;aspect-ratio:4/5;container-type:inline-size;color:#111;text-align:center;
   background:url(assets/card.webp) center/100% 100% no-repeat;filter:drop-shadow(0 10px 24px rgba(0,0,0,.65));will-change:transform;-webkit-user-select:text;user-select:text}
 #sheet .inner{position:absolute;left:10%;right:10%;top:8%;bottom:7%;display:flex;flex-direction:column;justify-content:center}
 .cover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;
@@ -66,7 +67,7 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 .lead{margin:1.6cqw 0 2.2cqw;font-size:3.1cqw;line-height:1.5;color:rgba(0,0,0,.62)}
 .rows{border-top:.5cqw dashed rgba(0,0,0,.25);text-align:left}
 .row{display:flex;gap:3cqw;align-items:center;padding:2cqw 0;border-bottom:.5cqw dashed rgba(0,0,0,.25)}
-.tag{flex:none;width:15cqw;font-family:var(--latin);font-weight:600;font-size:2.5cqw;letter-spacing:.12em;color:#fff;background:#111;border-radius:99px;text-align:center;padding:1.3cqw 0}
+.tag{flex:none;width:15cqw;font-family:var(--latin);font-weight:600;font-size:2.5cqw;letter-spacing:.12em;color:#fff;background:#6a171b;border-radius:99px;text-align:center;padding:1.3cqw 0}
 .val b{display:block;font-weight:400;font-size:4.6cqw;line-height:1.25}
 .val small{display:block;margin-top:.4cqw;font-size:3cqw;line-height:1.4;color:rgba(0,0,0,.58)}
 .sw{display:flex;gap:1.4cqw;margin-top:1.2cqw}
@@ -77,6 +78,7 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 </head>
 <body>
 <div id="bg"></div>
+<div id="app">
 
 <!-- ================= 1. Happy Birthday ================= -->
 <div id="title" aria-label="Happy Birthday">
@@ -134,6 +136,7 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
   </div>
 </section>
 
+</div>
 <script>
 (() => {
 'use strict';
@@ -146,7 +149,8 @@ const titleEl = $('#title'), footEl = $('#foot');
 
 /* ---------- 화면 크기 ---------- */
 let W, H;
-function resize() { W = document.documentElement.clientWidth; H = window.innerHeight; }
+const appEl = $('#app');
+function resize() { W = appEl.clientWidth; H = appEl.clientHeight; }
 resize(); window.addEventListener('resize', resize);
 
 /* =====================================================
