@@ -51,12 +51,11 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 #env .cardmv img:not(.cover){width:100%;aspect-ratio:900/1184;object-fit:fill;display:block;box-shadow:0 0 18px rgba(0,0,0,.5)}
 #sheet{position:absolute;transition:none;z-index:9;visibility:hidden;aspect-ratio:900/1184;container-type:inline-size;color:#111;text-align:center;
   background:url(assets/card.webp) center/100% 100% no-repeat;filter:drop-shadow(0 10px 24px rgba(0,0,0,.65));will-change:transform;-webkit-user-select:text;user-select:text}
-.cover{position:absolute;left:50%;top:50%;width:31%;height:auto;aspect-ratio:auto;box-shadow:none;transform:translate(-50%,-50%);pointer-events:none;transition:opacity .6s ease}
-.cover.off{opacity:0}
+.cover{position:absolute;left:50%;top:50%;width:31%;height:auto;aspect-ratio:auto;box-shadow:none;transform:translate(-50%,-50%);pointer-events:none}
+.cover.go{transform:translate(-50%,calc(-50% - 30.7cqw)) scale(.58);transition:transform 1.1s cubic-bezier(.45,.05,.2,1)}
 #sheet .inner{position:absolute;inset:0}
 .st{opacity:0;transition:opacity .6s ease}.st.on{opacity:1}
 .inner>*{position:absolute}
-.i-inv{left:40.9%;top:24.4%;width:18%;height:auto}
 .i-title{left:15.4%;top:30.6%;width:69.2%;height:auto}
 .i-star{left:47.8%;top:38.6%;width:4.6%;height:auto}
 .rows{left:8.36%;width:82.7%;top:46.07%}
@@ -91,7 +90,6 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 <section id="sheet" aria-label="초대장">
   <img class="cover" id="cover" src="assets/invite-you.svg" alt="Invite You">
   <div class="inner">
-    <img class="st i-inv" src="assets/invite-you.svg" alt="Invite You">
     <img class="st i-title" src="assets/sh-title.svg" alt="SH's Birthday party">
     <svg class="st i-star" viewBox="-1 -1 2 2" aria-hidden="true"><path fill="#a80000" d="M0-1C.07-.28.28-.07 1 0C.28.07.07.28 0 1C-.07.28-.28.07-1 0C-.28-.07-.07-.28 0-1Z"/></svg>
     <!-- ✏️ 아래 내용을 수정하세요 -->
@@ -177,8 +175,9 @@ async function sequence() {
   await sleep(1100);
   envEl.style.visibility = 'hidden';
   sheet.querySelector('.inner').style.opacity = 1;
-  $('#cover').classList.add('off');
-  await sleep(150);
+  await sleep(250);
+  $('#cover').classList.add('go');                                        // Invite You 가 작아지며 위로
+  await sleep(800);
 
   /* --- 4. 초대 문구가 차례로 나타남 --- */
   for (const el of sheet.querySelectorAll('.st')) { el.classList.add('on'); await sleep(el.classList.contains('rows') ? 0 : 170); }
