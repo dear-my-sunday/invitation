@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#711c20">
+<meta name="theme-color" content="#5a0d10">
 <title>HAPPY BIRTHDAY, SH!</title>
 <meta property="og:title" content="HAPPY BIRTHDAY, SH!">
 <meta property="og:description" content="SH의 생일파티에 초대합니다">
@@ -16,7 +16,7 @@
   --latin:'Playfair Display',Georgia,serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#711c20;color:#fff;
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#5a0d10;color:#fff;
   font-family:var(--font);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
 
 /* 타이틀 폰트: assets/fonts/ 에 파일을 넣으면 적용돼요 (없으면 Playfair Display 이탤릭으로 대체) */
@@ -24,12 +24,7 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
   src:url(assets/fonts/relationship-of-melodrame.ttf) format('truetype')}
 /* ---------- 배경: 와인색 천 질감 ---------- */
 #app{position:fixed;top:0;bottom:0;left:50%;width:min(100vw,430px);transform:translateX(-50%);overflow:hidden}
-#bg{position:fixed;inset:0;pointer-events:none;
-  background:
-   linear-gradient(160deg,rgba(255,255,255,.05) 0%,rgba(255,255,255,0) 16%,rgba(0,0,0,.12) 38%,rgba(255,255,255,.03) 55%,rgba(0,0,0,.14) 75%,rgba(255,255,255,.05) 92%),
-   #6a171b}
-#bg::after{content:"";position:absolute;inset:0;opacity:.22;mix-blend-mode:soft-light;
-  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+#bg{position:fixed;inset:0;pointer-events:none;background:#5a0d10 url(assets/bg.webp) center/cover no-repeat}
 
 /* ---------- Happy Birthday ---------- */
 #title{position:absolute;z-index:5;top:0;left:0;width:100%;pointer-events:none}
@@ -52,12 +47,11 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 #env .cardclip{position:absolute;inset:0;clip-path:inset(-200% 3.5% 8% 3.5%)}
 #env .cardmv{position:absolute;left:8%;width:84%;top:0;will-change:transform}
 #env .cardmv{container-type:inline-size}
-#env .cardmv img{width:100%;aspect-ratio:4/5;object-fit:fill;display:block;box-shadow:0 0 18px rgba(0,0,0,.5)}
+#env .cardmv img:not(.cover){width:100%;aspect-ratio:4/5;object-fit:fill;display:block;box-shadow:0 0 18px rgba(0,0,0,.5)}
 #sheet{position:absolute;transition:none;z-index:9;visibility:hidden;aspect-ratio:4/5;container-type:inline-size;color:#111;text-align:center;
   background:url(assets/card.webp) center/100% 100% no-repeat;filter:drop-shadow(0 10px 24px rgba(0,0,0,.65));will-change:transform;-webkit-user-select:text;user-select:text}
 #sheet .inner{position:absolute;left:10%;right:10%;top:8%;bottom:7%;display:flex;flex-direction:column;justify-content:center}
-.cover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;
-  font-family:'Relationship of Melodrame','Playfair Display',Georgia,serif;font-size:15cqw;line-height:1;color:#a80000;transition:opacity .6s ease;white-space:nowrap}
+.cover{position:absolute;left:50%;top:50%;width:31%;height:auto;aspect-ratio:auto;box-shadow:none;transform:translate(-50%,-50%);pointer-events:none;transition:opacity .6s ease}
 .cover.off{opacity:0}
 .st{opacity:0;transform:translateY(8px);transition:opacity .7s ease,transform .7s ease}.st.on{opacity:1;transform:none}
 .eyebrow{font-family:var(--latin);font-weight:600;font-size:3cqw;letter-spacing:.32em;margin:0 0 1cqw}
@@ -99,13 +93,13 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 <!-- ================= 2. 레이스 봉투 ================= -->
 <div id="env" aria-hidden="true">
   <img class="env-img back" src="assets/envelope.webp" alt="">
-  <div class="cardclip"><div class="cardmv" id="cardmv"><img src="assets/card.webp" alt=""><div class="cover">Invite You</div></div></div>
+  <div class="cardclip"><div class="cardmv" id="cardmv"><img src="assets/card.webp" alt=""><img class="cover" src="assets/invite-you.svg" alt="Invite You"></div></div>
   <div class="front"><img class="env-img" src="assets/envelope.webp" alt=""></div>
 </div>
 
 <!-- ================= 3. 초대장 ================= -->
 <section id="sheet" aria-label="초대장">
-  <div class="cover" id="cover">Invite You</div>
+  <img class="cover" id="cover" src="assets/invite-you.svg" alt="Invite You">
   <div class="inner">
     <div class="eyebrow st">YOU'RE INVITED</div>
     <div class="script"><span class="w st">SH's</span> <span class="w st">Birthday</span> <span class="w st">Party</span></div>
