@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#711c20">
 <title>HAPPY BIRTHDAY, SH!</title>
 <meta property="og:title" content="HAPPY BIRTHDAY, SH!">
 <meta property="og:description" content="SH의 생일파티에 초대합니다">
@@ -16,29 +16,31 @@
   --latin:'Fredoka','Jua',system-ui,sans-serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#0a0a0a;color:#fff;
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#711c20;color:#fff;
   font-family:var(--font);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
 
 /* 타이틀 폰트: assets/fonts/ 에 파일을 넣으면 적용돼요 (없으면 Playfair Display 이탤릭으로 대체) */
 @font-face{font-family:'Relationship of Melodrame';font-display:swap;
   src:url(assets/fonts/relationship-of-melodrame.ttf) format('truetype')}
-/* ---------- 배경 반짝이 ---------- */
-#sky{position:fixed;inset:0;pointer-events:none}
-#sky i{position:absolute;border-radius:50%;background:#fff;opacity:.15;animation:tw 3s ease-in-out infinite}
-@keyframes tw{0%,100%{opacity:.08;transform:scale(.8)}50%{opacity:.75;transform:scale(1.25)}}
+/* ---------- 배경: 와인색 천 질감 ---------- */
+#bg{position:fixed;inset:0;pointer-events:none;
+  background:
+   linear-gradient(160deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,0) 18%,rgba(0,0,0,.10) 34%,rgba(255,255,255,.05) 52%,rgba(0,0,0,.12) 70%,rgba(255,255,255,.06) 88%,rgba(0,0,0,.1) 100%),
+   #711c20}
+#bg::after{content:"";position:absolute;inset:0;opacity:.22;mix-blend-mode:soft-light;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 
-/* ---------- HAPPY BIRTHDAY, SH! ---------- */
-#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:0 16px 6vh;pointer-events:none;z-index:5}
-#title{text-align:center;font-family:'Relationship of Melodrame','Playfair Display',Georgia,serif;font-style:normal;font-weight:400;color:#fff;line-height:1.05;transform-origin:50% 0;
-  transition:transform 1.3s cubic-bezier(.22,.9,.25,1)}
-#title .l1{font-size:min(12.5vw,54px);letter-spacing:0;white-space:nowrap}
-#title .l2{font-size:min(46vw,200px);margin-top:.02em;letter-spacing:0}
-#title span{display:inline-block;opacity:0;transform:translateY(60px) scale(.4) rotate(10deg)}
-#title.go span{animation:rise .8s cubic-bezier(.2,1.5,.4,1) forwards;animation-delay:calc(var(--i)*60ms)}
-#title .sp{width:.3em}
-@keyframes rise{to{opacity:1;transform:none}}
-#title.go.wob .l2 span{animation:rise .8s cubic-bezier(.2,1.5,.4,1) forwards,wob 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*60ms),calc(1.2s + var(--i)*120ms)}
-@keyframes wob{50%{transform:translateY(-.06em) rotate(-3deg)}}
+/* ---------- Happy Birthday ---------- */
+#title{position:fixed;z-index:5;top:0;left:50%;width:min(100vw,430px);transform:translateX(-50%);pointer-events:none}
+#title svg{display:block;width:100%;height:auto;overflow:hidden}
+.rv{opacity:0;transform:translateY(16px);transition:opacity 1.3s ease,transform 1.3s cubic-bezier(.2,.8,.3,1)}
+.go .rv{opacity:1;transform:none}
+.tw{transform-box:fill-box;transform-origin:center;animation:tw 2.6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.35;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
+#foot{position:fixed;z-index:5;left:0;right:0;bottom:34px;display:flex;flex-direction:column;align-items:center;gap:7px;pointer-events:none;
+  font-family:'Relationship of Melodrame','Playfair Display',Georgia,serif;font-size:12px;color:#ccc;opacity:0;transition:opacity 1.2s ease}
+#foot.go{opacity:1}#foot.off{opacity:0;transition:opacity .8s ease}
+#foot svg{width:22px;height:22px}
 
 /* ---------- 봉투 + 초대장 ---------- */
 #env{position:fixed;z-index:8;visibility:hidden;will-change:transform;pointer-events:none}
@@ -48,10 +50,14 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 #env .front .env-img{clip-path:polygon(0.00% 39.94%,2.67% 39.94%,8.91% 40.37%,12.48% 41.37%,15.15% 43.01%,17.83% 45.08%,20.94% 47.36%,24.51% 49.07%,27.63% 49.93%,31.19% 50.50%,35.20% 51.50%,37.88% 52.92%,40.55% 53.85%,43.67% 54.35%,46.35% 55.06%,49.91% 55.21%,53.48% 55.06%,57.04% 54.35%,60.61% 53.50%,63.28% 52.07%,66.40% 51.07%,70.41% 49.93%,73.98% 48.50%,77.54% 47.36%,80.21% 45.65%,82.89% 43.65%,85.56% 42.08%,89.13% 40.51%,92.69% 39.94%,97.33% 39.94%,100.00% 39.94%,100% 100%,0% 100%)}
 #env .cardclip{position:absolute;inset:0;clip-path:inset(-200% 3.5% 8% 3.5%)}
 #env .cardmv{position:absolute;left:8%;width:84%;top:0;will-change:transform}
+#env .cardmv{container-type:inline-size}
 #env .cardmv img{width:100%;aspect-ratio:4/5;object-fit:fill;display:block;box-shadow:0 0 18px rgba(0,0,0,.5)}
 #sheet{position:fixed;transition:none;z-index:9;visibility:hidden;aspect-ratio:4/5;container-type:inline-size;color:#111;text-align:center;
   background:url(assets/card.webp) center/100% 100% no-repeat;filter:drop-shadow(0 10px 24px rgba(0,0,0,.65));will-change:transform;-webkit-user-select:text;user-select:text}
 #sheet .inner{position:absolute;left:10%;right:10%;top:8%;bottom:7%;display:flex;flex-direction:column;justify-content:center}
+.cover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;
+  font-family:'Relationship of Melodrame','Playfair Display',Georgia,serif;font-size:15cqw;line-height:1;color:#a80000;transition:opacity .6s ease;white-space:nowrap}
+.cover.off{opacity:0}
 .st{opacity:0;transform:translateY(8px);transition:opacity .7s ease,transform .7s ease}.st.on{opacity:1;transform:none}
 .eyebrow{font-family:var(--latin);font-weight:600;font-size:3cqw;letter-spacing:.32em;margin:0 0 1cqw}
 .script{font-family:'Relationship of Melodrame','Playfair Display',Georgia,serif;font-size:12.5cqw;line-height:1;margin:.5cqw 0 1cqw;white-space:nowrap}
@@ -70,25 +76,34 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 </style>
 </head>
 <body>
-<div id="sky"></div>
+<div id="bg"></div>
 
-<!-- ================= 1. HAPPY BIRTHDAY, SH! ================= -->
-<div id="stage">
-  <div id="title" aria-label="HAPPY BIRTHDAY, SH!">
-    <div class="l1">HAPPY BIRTHDAY,</div>
-    <div class="l2">SH!</div>
-  </div>
+<!-- ================= 1. Happy Birthday ================= -->
+<div id="title" aria-label="Happy Birthday">
+  <svg viewBox="0 0 390 215" xmlns="http://www.w3.org/2000/svg">
+    <defs><path id="star" d="M0-1C.07-.28.28-.07 1 0C.28.07.07.28 0 1C-.07.28-.28.07-1 0C-.28-.07-.07-.28 0-1Z"/></defs>
+    <g class="rv" style="transition-delay:.2s"><g transform="translate(0 45)"><path fill="#fff" d="M78.5 29.9C96.4 24.3 115.1 11.9 115.1 2.8C115.1 1.5 114.5 0.8 113.4 0.8C107.4 0.8 92.9 13.0 78.5 29.9ZM71.3 54.4L71.9 55.2C64.6 61.5 55.6 68.5 51.2 68.5C48.9 68.5 48.6 66.3 48.6 64.7C48.6 55.9 62.5 40.4 69.3 33.2C63.8 34.7 59.0 35.5 53.9 36.5C47.9 45.0 40.1 53.1 31.3 58.6C22.7 63.9 11.3 67.4 2.6 68.8C1.9 70.9 1.6 73.1 1.6 75.4C1.6 85.7 8.4 91.5 17.6 91.5C22.9 91.5 27.9 88.5 30.6 86.0C30.8 85.7 31.3 86.1 31.0 86.4C28.1 89.1 23.3 92.5 17.6 92.5C7.9 92.5 0.7 86.2 0.7 75.4C0.7 73.2 1.0 71.1 1.7 69.0C-0.4 69.3 -2.5 69.4 -4.2 69.4C-18.4 69.4 -28.4 65.6 -28.4 57.9C-28.4 55.7 -27.3 53.4 -25.0 53.4C-23.6 53.4 -23.0 54.4 -23.0 55.9C-23.0 57.3 -23.6 57.9 -24.3 58.4C-25.1 58.8 -26.0 59.0 -26.0 60.0C-26.0 65.5 -16.1 68.4 -4.3 68.4C-2.3 68.4 -0.1 68.3 2.0 68.0C7.1 52.9 27.2 41.7 47.2 37.0C56.5 25.7 68.8 12.9 81.9 3.0C72.4 7.7 66.8 14.9 57.5 14.9C54.0 14.9 50.3 13.2 50.3 9.8C50.3 8.0 51.9 7.3 51.9 5.4C51.9 2.6 45.9 1.1 41.2 1.1C26.4 1.1 9.1 9.7 9.1 21.1C9.1 26.8 15.6 29.5 21.4 29.5C31.1 29.5 39.6 23.6 42.4 16.5H43.0C40.3 23.9 31.6 30.3 21.5 30.3C14.4 30.3 8.2 27.1 8.2 20.8C8.2 8.1 28.0 0.3 41.2 0.3C47.9 0.3 56.5 2.5 56.5 7.5C56.5 9.1 54.9 9.7 54.9 11.3C54.9 13.0 57.2 13.5 58.9 13.5C66.6 13.5 74.3 5.6 84.2 0.8L84.7 1.6C72.2 11.9 63.2 23.2 54.6 35.6C59.9 34.6 64.7 33.4 70.5 32.0C78.5 23.1 104.9 -3.6e-05 113.4 -3.6e-05C115.3 -3.6e-05 115.9 1.3 115.9 2.8C115.9 13.0 95.8 25.6 77.5 31.1C77.5 31.1 50.8 63.3 50.8 66.5C50.8 67.2 51.1 67.5 51.5 67.5C54.8 67.5 64.0 60.8 71.3 54.4ZM46.3 38.2C27.0 42.9 8.1 53.7 2.9 67.8C11.3 66.5 20.1 63.0 27.1 57.6C33.9 52.5 40.1 45.6 46.3 38.2ZM93.6 48.4C95.0 46.9 97.0 43.4 97.0 41.2C97.0 40.0 96.7 39.5 95.7 39.5C94.4 39.5 91.3 41.6 87.7 44.5C79.6 51.3 68.8 63.0 68.8 66.5C68.8 66.7 69.2 67.5 69.8 67.5C73.1 67.5 81.1 61.4 83.6 59.0L93.6 48.4ZM97.2 44.5L101.9 39.5H107.6L84.4 64.0C83.3 65.3 81.6 66.9 81.6 67.2C81.6 67.4 81.8 67.5 81.9 67.5C84.4 67.5 94.3 61.2 101.0 54.4L101.6 55.2C94.9 62.0 85.0 68.5 81.9 68.5C80.8 68.5 80.5 67.4 80.5 66.5C80.5 64.8 80.8 63.4 81.4 62.1C77.9 64.8 72.7 68.4 69.8 68.4C67.6 68.4 67.4 65.6 67.4 64.0C67.4 49.3 93.3 38.6 95.7 38.6C97.3 38.6 97.9 39.8 97.9 41.2C97.9 42.2 97.7 43.3 97.2 44.5ZM121.0 37.2C114.8 42.6 108.2 48.3 101.6 55.2L101.0 54.4C109.9 45.0 119.6 37.0 129.4 28.7L130.2 29.4C130.2 29.4 111.7 52.1 108.7 55.7C114.7 49.9 125.3 38.6 129.9 38.6C130.8 38.6 131.6 39.6 131.6 40.4C131.6 44.7 129.5 48.4 127.6 50.5L115.2 63.7C114.0 65.0 112.4 66.6 112.4 67.1C112.4 67.3 112.5 67.5 112.7 67.5C115.3 67.5 124.2 60.4 130.3 54.4L131.0 55.2C124.8 61.2 115.9 68.5 112.3 68.5C111.6 68.5 111.1 67.8 111.1 67.2C111.1 63.3 112.1 60.7 114.7 57.9L126.7 44.2C128.2 42.7 130.2 40.4 130.2 39.9C130.2 39.7 130.0 39.6 129.8 39.5C126.8 39.5 116.1 49.5 110.3 55.7L97.7 69.4L78.8 93.1H72.8C88.7 73.6 105.1 54.5 121.0 37.2ZM150.3 37.2C144.2 42.6 137.6 48.3 131.0 55.2L130.4 54.4C139.2 45.0 149.0 37.0 158.8 28.7L159.6 29.4C159.6 29.4 141.1 52.1 138.1 55.7C144.1 49.9 154.7 38.6 159.3 38.6C160.1 38.6 161.0 39.6 161.0 40.4C161.0 44.7 158.9 48.4 156.9 50.5L144.6 63.7C143.3 65.0 141.8 66.6 141.8 67.1C141.8 67.3 141.9 67.5 142.1 67.5C144.7 67.5 153.5 60.4 159.7 54.4L160.3 55.2C154.2 61.2 145.3 68.5 141.7 68.5C141.0 68.5 140.5 67.8 140.5 67.2C140.5 63.3 141.5 60.7 144.1 57.9L156.1 44.2C157.6 42.7 159.6 40.4 159.6 39.9C159.6 39.7 159.4 39.6 159.2 39.5C156.2 39.5 145.5 49.5 139.6 55.7L127.1 69.4L108.2 93.1H102.1C118.1 73.6 134.5 54.5 150.3 37.2ZM164.0 74.9C154.0 80.3 143.5 86.4 143.5 90.6C143.5 91.2 144.1 91.8 144.8 91.8C146.8 91.8 149.1 90.6 151.5 88.6C155.9 85.0 160.6 79.3 164.0 74.9ZM165.7 72.9L181.5 54.2C178.6 56.7 175.1 59.6 171.7 62.2C167.3 65.6 163.0 68.5 161.4 68.5C159.8 68.5 159.2 66.4 159.2 64.8C159.2 61.3 160.9 58.7 163.7 55.8L178.9 41.7C179.3 41.3 180.2 40.4 180.2 40.0C180.2 39.7 180.0 39.5 179.8 39.5C177.1 39.5 166.8 48.7 160.4 55.2L159.7 54.4C166.1 47.9 176.0 38.6 180.2 38.6C181.1 38.6 181.5 39.3 181.5 40.6C181.5 44.8 179.9 46.9 176.6 50.0L165.1 61.0C163.2 62.8 160.8 65.9 160.8 66.7C160.8 67.2 161.1 67.5 161.6 67.5C163.8 67.5 177.9 56.2 181.6 52.7L195.5 39.5H201.1L176.3 66.9C182.6 63.0 187.6 59.1 193.3 54.4L193.9 55.2C187.5 60.4 181.9 64.7 174.4 69.2C165.4 79.9 152.5 92.7 144.8 92.7C143.7 92.7 142.4 91.8 142.4 90.6C142.4 85.0 155.2 78.4 165.7 72.9Z"/></g></g>
+    <g class="rv" style="transition-delay:1.1s"><g transform="translate(135 118)"><path fill="#fff" d="M90.2 32.6C88.4 31.9 87.5 31.7 85.6 31.7C83.8 31.7 81.7 32.5 81.7 32.9C81.7 33.4 82.8 33.7 84.3 33.7C85.7 33.7 87.7 33.3 90.2 32.6ZM91.2 33.2C88.5 34.0 86.3 34.6 84.3 34.6C83.0 34.6 80.9 34.4 80.9 33.0C80.9 31.4 84.0 30.6 85.6 30.6C87.9 30.6 89.7 31.2 91.1 32.1C97.6 29.1 104.8 19.8 104.8 12.7C104.8 11.0 103.7 9.2 101.8 7.7C96.2 10.7 91.5 15.6 87.0 21.6C81.1 29.2 75.3 38.3 67.6 46.5C58.4 56.4 40.8 65.5 21.6 65.5C8.1 65.5 9.5e-07 60.6 9.5e-07 55.6C9.5e-07 53.5 1.0 51.3 3.0 51.3C4.4 51.3 5.5 52.4 5.5 53.7C5.5 55.3 4.8 55.9 4.2 56.3C3.6 56.7 2.9 57.0 2.9 57.9C2.9 61.9 13.0 64.5 21.4 64.5C45.0 64.5 58.2 49.9 72.8 32.3C81.6 21.6 90.8 11.8 100.8 6.9C95.7 3.3 86.3 0.8 75.6 0.8C52.1 0.8 26.1 14.0 26.1 28.0C26.1 36.9 34.2 39.5 42.4 39.5C57.1 39.5 74.3 28.3 74.3 20.1C74.3 15.6 69.2 13.5 64.2 13.5C52.5 13.5 42.8 17.9 36.3 25.5C36.1 25.7 35.9 25.7 35.7 25.5C35.5 25.3 35.5 25.1 35.7 24.9C42.4 17.0 52.3 12.7 64.2 12.7C69.2 12.7 75.1 14.8 75.1 20.1C75.1 29.3 57.3 40.3 42.4 40.3C34.2 40.3 25.1 37.8 25.1 28.0C25.1 12.9 52.1 -2.8e-05 75.6 -2.8e-05C85.2 -2.8e-05 95.7 1.5 101.9 6.3C105.7 4.6 109.5 3.6 113.6 3.3V4.1C109.1 4.7 106.7 5.3 102.8 7.2C105.6 9.7 107.4 13.1 107.4 17.6C107.4 25.2 99.2 30.6 92.2 32.9C94.4 34.9 95.3 37.8 95.3 40.8C95.3 54.4 81.4 64.4 70.2 64.4C67.5 64.4 65.0 62.9 65.0 60.0C65.0 50.5 79.9 42.1 87.3 41.4C87.5 41.4 87.7 41.6 87.7 41.8C87.7 42.0 87.5 42.2 87.3 42.2C80.1 42.9 66.0 51.3 66.0 60.0C66.0 61.6 67.3 63.4 69.6 63.4C73.2 63.4 78.6 59.7 83.5 55.0C89.0 49.6 93.8 42.8 93.8 38.7C93.8 36.3 93.4 35.1 91.2 33.2ZM122.0 35.4H127.7L104.5 59.9C103.4 61.1 101.7 62.8 101.7 63.1C101.7 63.3 101.9 63.4 102.0 63.4C104.5 63.4 114.4 57.1 121.1 50.3L121.7 51.0C115.0 57.8 105.1 64.4 102.0 64.4C100.9 64.4 100.6 63.3 100.6 62.4C100.6 60.1 102.4 56.2 104.1 54.4L118.2 39.5C114.1 42.5 108.2 47.2 104.2 51.0L103.6 50.3C109.0 45.1 116.1 39.7 122.0 35.4ZM133.0 27.0C131.9 27.0 131.3 26.1 131.3 25.0C131.3 24.3 133.1 20.9 135.4 20.9C136.4 20.9 137.2 21.6 137.2 22.6C137.2 24.3 135.4 27.0 133.0 27.0ZM140.4 35.6C141.3 35.6 141.7 36.5 141.7 37.3C141.7 41.6 138.9 44.4 136.5 46.9L123.9 59.6C122.6 60.9 121.1 62.5 121.1 63.0C121.1 63.2 121.2 63.4 121.4 63.4C124.0 63.4 132.8 56.3 139.0 50.3L139.6 51.0C133.4 57.1 124.6 64.4 121.0 64.4C120.2 64.4 119.7 63.7 119.7 63.1C119.7 59.2 120.8 56.6 123.3 53.8L136.2 40.8C137.6 39.4 140.0 37.4 140.0 36.9C140.0 36.7 139.8 36.6 139.7 36.6C139.0 36.6 137.4 37.5 135.9 37.9L121.7 51.0L121.1 50.3L134.5 37.9C133.8 37.6 133.6 37.0 133.6 36.3C133.6 33.6 138.0 30.4 139.8 30.4C140.5 30.4 141.3 30.9 141.3 31.6C141.3 33.2 138.1 35.4 138.1 35.8C138.1 35.9 138.2 36.1 138.4 36.1C138.7 36.1 139.5 35.6 140.4 35.6ZM160.2 29.3H163.2L171.1 21.1H176.3L168.5 29.3H172.1C172.4 29.3 172.6 29.5 172.6 29.8C172.6 30.2 172.1 30.7 171.5 30.7H167.2L139.9 59.9C138.8 61.1 137.1 62.8 137.1 63.1C137.1 63.3 137.3 63.4 137.4 63.4C139.9 63.4 149.8 57.1 156.5 50.3L157.1 51.0C150.4 57.8 140.5 64.4 137.4 64.4C136.3 64.4 136.0 63.3 136.0 62.4C136.0 60.1 137.8 56.2 139.5 54.4L153.6 39.5C149.5 42.5 143.6 47.2 139.6 51.0L139.0 50.3C144.4 45.1 151.5 39.7 157.4 35.4L161.8 30.7H159.6C159.4 30.7 159.2 30.4 159.2 30.1C159.2 29.7 159.6 29.3 160.2 29.3ZM156.5 50.3C160.4 46.7 166.8 41.3 171.1 38.7L172.0 37.6C185.4 22.0 202.5 4.5 207.3 4.5C209.0 4.5 209.2 6.4 209.2 7.6C209.2 13.5 193.8 26.3 177.7 36.6L164.2 52.7C169.9 46.7 182.9 34.5 187.7 34.5C188.5 34.5 188.9 35.4 188.9 36.2C188.9 40.4 186.9 43.6 184.5 46.1L171.8 59.6C170.6 60.9 169.0 62.5 169.0 63.0C169.0 63.2 169.1 63.4 169.4 63.4C171.9 63.4 180.8 56.3 187.0 50.3L187.6 51.0C181.4 57.1 172.5 64.4 168.9 64.4C168.2 64.4 167.7 63.7 167.7 63.1C167.7 59.2 168.7 56.6 171.3 53.8L184.2 40.0C185.6 38.5 187.7 36.3 187.7 35.8C187.7 35.6 187.5 35.5 187.3 35.4C184.3 35.4 172.8 45.2 166.9 51.3L154.1 64.2H148.2L168.5 41.6C164.7 44.3 160.2 48.3 157.1 51.0L156.5 50.3ZM179.8 34.2C195.4 23.5 208.2 12.5 208.2 7.6C208.2 6.2 208.0 5.5 207.3 5.5C203.5 5.5 193.9 17.2 179.8 34.2ZM208.4 44.2C209.8 42.8 211.9 39.3 211.9 37.0C211.9 35.9 211.7 35.4 210.7 35.4C209.4 35.4 206.3 37.0 202.7 40.4C195.0 47.7 184.8 60.5 184.8 62.4C184.8 62.6 185.2 63.5 185.8 63.5C189.4 63.5 196.5 57.3 199.0 54.8L208.4 44.2ZM212.5 39.3L237.0 11.2H241.6L200.1 59.9C199.0 61.1 197.9 62.6 197.9 62.9C197.9 63.2 198.0 63.4 198.3 63.4C200.8 63.4 209.1 57.1 216.0 50.3L216.6 51.0C209.7 57.8 201.4 64.3 198.2 64.3C197.0 64.3 196.8 63.1 196.8 62.2C196.8 60.5 197.7 58.2 198.3 56.9C194.8 59.7 190.1 64.4 185.8 64.4C183.7 64.4 183.5 61.4 183.5 59.9C183.5 45.2 208.3 34.5 210.7 34.5C212.3 34.5 212.9 35.7 212.9 37.0C212.9 38.1 212.5 39.3 212.5 39.3ZM238.6 44.2C240.0 42.8 242.0 39.3 242.0 37.0C242.0 35.9 241.7 35.4 240.7 35.4C239.4 35.4 236.3 37.4 232.7 40.4C224.6 47.2 213.8 58.9 213.8 62.4C213.8 62.6 214.2 63.4 214.8 63.4C218.1 63.4 226.1 57.3 228.6 54.8L238.6 44.2ZM242.2 40.4L246.9 35.4H252.6L229.4 59.9C228.3 61.1 226.6 62.8 226.6 63.1C226.6 63.3 226.8 63.4 226.9 63.4C229.4 63.4 239.3 57.1 246.0 50.3L246.6 51.0C239.9 57.8 230.0 64.4 226.9 64.4C225.8 64.4 225.5 63.3 225.5 62.4C225.5 60.7 225.8 59.3 226.4 57.9C222.9 60.7 217.7 64.3 214.8 64.3C212.6 64.3 212.4 61.4 212.4 59.9C212.4 45.2 238.3 34.5 240.7 34.5C242.3 34.5 242.9 35.7 242.9 37.0C242.9 38.1 242.7 39.2 242.2 40.4ZM250.2 70.8C240.2 76.2 229.7 82.2 229.7 86.5C229.7 87.1 230.3 87.7 231.1 87.7C233.0 87.7 235.4 86.5 237.8 84.5C242.2 80.9 246.8 75.1 250.2 70.8ZM252.0 68.8L267.7 50.1C264.8 52.6 261.3 55.5 257.9 58.0C253.5 61.4 249.3 64.4 247.6 64.4C246.1 64.4 245.5 62.3 245.5 60.7C245.5 57.2 247.1 54.5 249.9 51.7L265.2 37.5C265.6 37.1 266.5 36.3 266.5 35.9C266.5 35.6 266.3 35.4 266.1 35.4C263.4 35.4 253.1 44.5 246.6 51.0L246.0 50.3C252.4 43.8 262.3 34.5 266.5 34.5C267.3 34.5 267.7 35.2 267.7 36.5C267.7 40.6 266.2 42.8 262.9 45.9L251.4 56.9C249.5 58.7 247.0 61.8 247.0 62.6C247.0 63.1 247.3 63.4 247.9 63.4C250.0 63.4 264.1 52.1 267.8 48.6L281.7 35.4H287.4L262.6 62.8C268.9 58.9 273.9 55.0 279.6 50.3L280.2 51.0C273.8 56.3 268.1 60.6 260.6 65.0C251.7 75.8 238.8 88.5 231.1 88.5C229.9 88.5 228.7 87.7 228.7 86.5C228.7 80.9 241.5 74.3 252.0 68.8Z"/></g></g>
+    <g fill="#fff">
+      <g transform="translate(271 96.5) scale(7 18)"><use class="tw" href="#star" style="animation-delay:.2s"/></g>
+      <g transform="translate(258.5 83.5) scale(8.5)"><use class="tw" href="#star" style="animation-delay:1s"/></g>
+      <g transform="translate(106 170) scale(10)"><use class="tw" href="#star" style="animation-delay:.6s"/></g>
+      <g transform="translate(103 159) scale(4)"><use class="tw" href="#star" style="animation-delay:1.4s"/></g>
+    </g>
+  </svg>
 </div>
+<div id="foot"><svg viewBox="-1 -1 2 2"><use href="#star" fill="#fff" transform="scale(.95)"/></svg><span>2026 . 12 . 30 SH day, I will invite you!</span></div>
 
 <!-- ================= 2. 레이스 봉투 ================= -->
 <div id="env" aria-hidden="true">
   <img class="env-img back" src="assets/envelope.webp" alt="">
-  <div class="cardclip"><div class="cardmv" id="cardmv"><img src="assets/card.webp" alt=""></div></div>
+  <div class="cardclip"><div class="cardmv" id="cardmv"><img src="assets/card.webp" alt=""><div class="cover">Invite You</div></div></div>
   <div class="front"><img class="env-img" src="assets/envelope.webp" alt=""></div>
 </div>
 
 <!-- ================= 3. 초대장 ================= -->
 <section id="sheet" aria-label="초대장">
+  <div class="cover" id="cover">Invite You</div>
   <div class="inner">
     <div class="eyebrow st">YOU'RE INVITED</div>
     <div class="script"><span class="w st">SH's</span> <span class="w st">Birthday</span> <span class="w st">Party</span></div>
@@ -127,25 +142,7 @@ const TAU = Math.PI * 2;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const rand = (a, b) => a + Math.random() * (b - a);
 
-/* ---------- 배경 반짝이 ---------- */
-for (let i = 0; i < 46; i++) {
-  const s = document.createElement('i'), z = rand(1.5, 3.5);
-  s.style.cssText = `left:${rand(0, 100)}%;top:${rand(0, 100)}%;width:${z}px;height:${z}px;animation-delay:${rand(0, 3)}s;animation-duration:${rand(2.5, 5)}s`;
-  $('#sky').appendChild(s);
-}
-
-/* ---------- 타이틀 글자 쪼개기 ---------- */
-const titleEl = $('#title');
-let li = 0;
-titleEl.querySelectorAll('.l1,.l2').forEach(line => {
-  const txt = line.textContent; line.textContent = '';
-  for (const ch of txt) {
-    const s = document.createElement('span');
-    if (ch === ' ') { s.className = 'sp'; s.innerHTML = '&nbsp;'; s.style.opacity = 1; s.style.transform = 'none'; }
-    else { s.textContent = ch; s.style.setProperty('--i', li++); }
-    line.appendChild(s);
-  }
-});
+const titleEl = $('#title'), footEl = $('#foot');
 
 /* ---------- 화면 크기 ---------- */
 let W, H;
@@ -154,13 +151,10 @@ resize(); window.addEventListener('resize', resize);
 
 /* =====================================================
    타임라인
-   0.4s  글자가 하나씩 튀어 올라옴
-   1.9s  SH! 가 살짝 흔들림
-   4.4s  타이틀이 위로 올라가며 작아지고, 초대장이 아래에서 올라옴
+   0.4s  Happy → Birthday 가 차례로 떠오름
+   4.0s  봉투가 아래에서 올라오고, 편지가 스톱모션으로 나옴
    ===================================================== */
-setTimeout(() => titleEl.classList.add('go'), 400);
-
-setTimeout(() => titleEl.classList.add('wob'), 1900);
+setTimeout(() => { titleEl.classList.add('go'); footEl.classList.add('go'); }, 400);
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const jit = n => (Math.random() * 2 - 1) * n;
@@ -170,10 +164,9 @@ async function frames(list, dt, apply) { for (const f of list) { apply(f); await
 async function sequence() {
   const envEl = $('#env'), mv = $('#cardmv'), sheet = $('#sheet');
   /* --- 레이아웃 계산 --- */
-  const topPad = 22, r = titleEl.getBoundingClientRect();
-  const k = .46, tBottom = topPad + r.height * k;
-  titleEl.style.transform = `translateY(${topPad - r.top}px) scale(${k})`;       // 타이틀이 위로 (부드럽게)
-  const aTop = tBottom + 12, aBot = H - 14, aH = aBot - aTop;
+  const tBottom = titleEl.getBoundingClientRect().height;                      // 타이틀은 위에 그대로
+  footEl.classList.add('off');
+  const aTop = tBottom + 6, aBot = H - 14, aH = aBot - aTop;
   const ew = Math.min(W * .9, aH / 1.2495), eh = ew * 1402 / 1122;
   const eL = (W - ew) / 2, eT = aTop + (aH - eh) / 2;
   Object.assign(envEl.style, { left: eL + 'px', top: eT + 'px', width: ew + 'px', height: eh + 'px' });
@@ -211,12 +204,13 @@ async function sequence() {
   await sleep(1200);
   envEl.style.visibility = 'hidden';
   sheet.querySelector('.inner').style.opacity = 1;
+  $('#cover').classList.add('off');
   await sleep(500);
 
   /* --- 4. 초대 문구가 차례로 나타남 --- */
   for (const el of sheet.querySelectorAll('.st')) { el.classList.add('on'); await sleep(el.classList.contains('w') ? 260 : 340); }
 }
-setTimeout(sequence, 4400);
+setTimeout(sequence, 4200);
 
 $('#again').addEventListener('click', () => location.reload());
 })();
