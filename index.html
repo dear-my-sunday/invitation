@@ -43,7 +43,10 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 /* ---------- 봉투 + 초대장 ---------- */
 #env{position:fixed;z-index:8;visibility:hidden;will-change:transform;pointer-events:none}
 #env .env-img{position:absolute;inset:0;width:100%;height:100%;display:block}
-#env .cardclip{position:absolute;inset:0;clip-path:polygon(0% 0%,100% 0%,97.33% 40.51%,92.69% 40.51%,89.13% 41.08%,85.56% 42.65%,82.89% 44.22%,80.21% 46.22%,77.54% 47.93%,73.98% 49.07%,70.41% 50.50%,66.40% 51.64%,63.28% 52.64%,60.61% 54.07%,57.04% 54.92%,53.48% 55.63%,49.91% 55.78%,46.35% 55.63%,43.67% 54.92%,40.55% 54.42%,37.88% 53.50%,35.20% 52.07%,31.19% 51.07%,27.63% 50.50%,24.51% 49.64%,20.94% 47.93%,17.83% 45.65%,15.15% 43.58%,12.48% 41.94%,8.91% 40.94%,2.67% 40.51%)}
+#env .back{clip-path:polygon(0% 0%,100% 0%,100.00% 39.94%,97.33% 39.94%,92.69% 39.94%,89.13% 40.51%,85.56% 42.08%,82.89% 43.65%,80.21% 45.65%,77.54% 47.36%,73.98% 48.50%,70.41% 49.93%,66.40% 51.07%,63.28% 52.07%,60.61% 53.50%,57.04% 54.35%,53.48% 55.06%,49.91% 55.21%,46.35% 55.06%,43.67% 54.35%,40.55% 53.85%,37.88% 52.92%,35.20% 51.50%,31.19% 50.50%,27.63% 49.93%,24.51% 49.07%,20.94% 47.36%,17.83% 45.08%,15.15% 43.01%,12.48% 41.37%,8.91% 40.37%,2.67% 39.94%,0.00% 39.94%)}
+#env .front{position:absolute;inset:0;filter:drop-shadow(0 0 2.5px rgba(0,0,0,.75)) drop-shadow(0 0 7px rgba(0,0,0,.35))}
+#env .front .env-img{clip-path:polygon(0.00% 39.94%,2.67% 39.94%,8.91% 40.37%,12.48% 41.37%,15.15% 43.01%,17.83% 45.08%,20.94% 47.36%,24.51% 49.07%,27.63% 49.93%,31.19% 50.50%,35.20% 51.50%,37.88% 52.92%,40.55% 53.85%,43.67% 54.35%,46.35% 55.06%,49.91% 55.21%,53.48% 55.06%,57.04% 54.35%,60.61% 53.50%,63.28% 52.07%,66.40% 51.07%,70.41% 49.93%,73.98% 48.50%,77.54% 47.36%,80.21% 45.65%,82.89% 43.65%,85.56% 42.08%,89.13% 40.51%,92.69% 39.94%,97.33% 39.94%,100.00% 39.94%,100% 100%,0% 100%)}
+#env .cardclip{position:absolute;inset:0;clip-path:inset(-200% 3.5% 8% 3.5%)}
 #env .cardmv{position:absolute;left:8%;width:84%;top:0;will-change:transform}
 #env .cardmv img{width:100%;aspect-ratio:4/5;object-fit:fill;display:block;box-shadow:0 0 18px rgba(0,0,0,.5)}
 #sheet{position:fixed;transition:none;z-index:9;visibility:hidden;aspect-ratio:4/5;container-type:inline-size;color:#111;text-align:center;
@@ -79,8 +82,9 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 
 <!-- ================= 2. 레이스 봉투 ================= -->
 <div id="env" aria-hidden="true">
-  <img class="env-img" src="assets/envelope.webp" alt="">
+  <img class="env-img back" src="assets/envelope.webp" alt="">
   <div class="cardclip"><div class="cardmv" id="cardmv"><img src="assets/card.webp" alt=""></div></div>
+  <div class="front"><img class="env-img" src="assets/envelope.webp" alt=""></div>
 </div>
 
 <!-- ================= 3. 초대장 ================= -->
@@ -174,7 +178,7 @@ async function sequence() {
   const eL = (W - ew) / 2, eT = aTop + (aH - eh) / 2;
   Object.assign(envEl.style, { left: eL + 'px', top: eT + 'px', width: ew + 'px', height: eh + 'px' });
   const cw = ew * .84;
-  const yHide = eh * .57, yOut = -Math.min(eh * .11, eT - aTop);                   // 카드 y (봉투 안 / 밖)
+  const yHide = eh * .6, yOut = -Math.min(eh * .11, eT - aTop);                   // 카드 y (봉투 안 / 밖)
   const setEnv = (dy, rot = 0) => envEl.style.transform = `translateY(${dy}px) rotate(${rot}deg)`;
   const setCard = (y, rot = 0, dx = 0) => mv.style.transform = `translate(${dx}px,${y}px) rotate(${rot}deg)`;
   const dy0 = H - eT + 20;
