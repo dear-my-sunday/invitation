@@ -24,7 +24,7 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 @font-face{font-family:'Relationship of Melodrame';font-display:swap;
   src:url(assets/fonts/relationship-of-melodrame.ttf) format('truetype')}
 /* ---------- 배경: 와인색 천 질감 ---------- */
-#app{position:fixed;top:0;bottom:0;left:50%;width:min(100vw,560px);transform:translateX(-50%);overflow:hidden}
+#app{position:fixed;top:0;height:100vh;height:100dvh;left:50%;width:min(100vw,560px);transform:translateX(-50%);overflow:hidden}
 #bg{position:fixed;inset:0;pointer-events:none;background:#5a0d10 url(assets/bg.webp) center/cover no-repeat}
 
 /* ---------- Happy Birthday ---------- */
@@ -122,8 +122,14 @@ const titleEl = $('#title'), footEl = $('#foot');
 /* ---------- 화면 크기 ---------- */
 let W, H;
 const appEl = $('#app');
-function resize() { W = appEl.clientWidth; H = appEl.clientHeight; }
+function resize() {                                         // 주소창/툴바에 따라 달라지는 실제 보이는 높이
+  const vv = window.visualViewport;
+  const vh = Math.round(vv ? vv.height : window.innerHeight);
+  appEl.style.height = vh + 'px';
+  W = appEl.clientWidth; H = vh;
+}
 resize(); window.addEventListener('resize', resize);
+if (window.visualViewport) window.visualViewport.addEventListener('resize', resize);
 
 /* =====================================================
    타임라인
