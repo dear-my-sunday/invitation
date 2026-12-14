@@ -40,9 +40,6 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 #title.go.wob .l2 span{animation:rise .8s cubic-bezier(.2,1.5,.4,1) forwards,wob 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*60ms),calc(1.2s + var(--i)*120ms)}
 @keyframes wob{50%{transform:translateY(-.06em) rotate(-3deg)}}
 
-/* ---------- CONFETTI ---------- */
-#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
-
 /* ---------- 봉투 + 초대장 (스톱모션) ---------- */
 #env{position:fixed;z-index:8;visibility:hidden;will-change:transform;pointer-events:none}
 #env .env-img{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -79,8 +76,6 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
     <div class="l2">SH!</div>
   </div>
 </div>
-
-<canvas id="confetti"></canvas>
 
 <!-- ================= 2. 레이스 봉투 ================= -->
 <div id="env" aria-hidden="true">
@@ -148,79 +143,21 @@ titleEl.querySelectorAll('.l1,.l2').forEach(line => {
   }
 });
 
-/* ---------- 컨페티 (블랙 앤 화이트) ---------- */
-const cf = $('#confetti'), cctx = cf.getContext('2d');
-let W, H, DPR;
-function resize() {
-  DPR = Math.min(window.devicePixelRatio || 1, 2);
-  W = document.documentElement.clientWidth; H = window.innerHeight;
-  cf.width = Math.round(W * DPR); cf.height = Math.round(H * DPR);
-}
+/* ---------- 화면 크기 ---------- */
+let W, H;
+function resize() { W = document.documentElement.clientWidth; H = window.innerHeight; }
 resize(); window.addEventListener('resize', resize);
-
-function starPath(c, x, y, R, rot = 0) {
-  const r = R * .5; c.beginPath();
-  for (let i = 0; i < 10; i++) {
-    const a = rot - Math.PI / 2 + i * Math.PI / 5, d = i % 2 ? r : R;
-    i ? c.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d) : c.moveTo(x + Math.cos(a) * d, y + Math.sin(a) * d);
-  }
-  c.closePath();
-}
-const pieces = [];
-const COLORS = ['#ffffff', '#ffffff', '#d0d0d0', '#8c8c8c', '#555555', '#ffffff'];
-function confetti(x, y, n, o = {}) {
-  for (let i = 0; i < n; i++) {
-    const a = o.angle !== undefined ? o.angle + rand(-o.spread, o.spread) : rand(0, TAU), v = rand(o.min || 350, o.max || 1000);
-    pieces.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, w: rand(6, 12), h: rand(4, 8), rot: rand(0, TAU), vr: rand(-10, 10),
-      c: COLORS[Math.floor(Math.random() * COLORS.length)], shape: Math.floor(rand(0, 4)), ph: rand(0, TAU), fl: rand(6, 14), age: 0 });
-  }
-}
-function drawConfetti(dt) {
-  cctx.setTransform(DPR, 0, 0, DPR, 0, 0); cctx.clearRect(0, 0, W, H);
-  for (let i = pieces.length - 1; i >= 0; i--) {
-    const p = pieces[i]; p.age += dt;
-    const drag = Math.exp(-1.7 * dt); p.vx *= drag; p.vy = p.vy * drag + 620 * dt; p.vx += Math.sin(p.age * 3 + p.ph) * 1.8 * dt * 60 * .1;
-    p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
-    if (p.y > H + 30 || p.age > 7) { pieces.splice(i, 1); continue; }
-    cctx.save(); cctx.translate(p.x, p.y); cctx.rotate(p.rot); cctx.scale(1, Math.cos(p.age * p.fl + p.ph)); cctx.fillStyle = p.c;
-    if (p.shape === 0) cctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-    else if (p.shape === 1) { cctx.beginPath(); cctx.arc(0, 0, p.h * .6, 0, TAU); cctx.fill(); }
-    else if (p.shape === 2) { starPath(cctx, 0, 0, p.w * .7, 0); cctx.fill(); }
-    else cctx.fillRect(-p.w, -1.5, p.w * 2, 3);
-    cctx.restore();
-  }
-}
-let drizzle = 0, last = 0;
-function frame(ms) {
-  const dt = Math.min(.05, (ms - last) / 1000 || .016); last = ms;
-  if (drizzle > 0) { drizzle -= dt; for (let i = 0; i < 2; i++) confetti(rand(0, W), -10, 1, { angle: Math.PI / 2, spread: .5, min: 40, max: 260 }); }
-  drawConfetti(dt);
-  requestAnimationFrame(frame);
-}
-requestAnimationFrame(frame);
 
 /* =====================================================
    타임라인
    0.4s  글자가 하나씩 튀어 올라옴
-   1.9s  컨페티 폭죽
+   1.9s  SH! 가 살짝 흔들림
    4.4s  타이틀이 위로 올라가며 작아지고, 초대장이 아래에서 올라옴
    ===================================================== */
-const buzz = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
-
 setTimeout(() => titleEl.classList.add('go'), 400);
 
-setTimeout(() => {
-  buzz([30, 40, 30]);
-  const r = titleEl.getBoundingClientRect(), cx = W / 2, cy = r.top + r.height * .5;
-  confetti(cx, cy, 120, { angle: -Math.PI / 2, spread: 1.2, min: 500, max: 1300 });
-  confetti(0, H * .75, 60, { angle: -Math.PI / 3, spread: .35, min: 700, max: 1300 });
-  confetti(W, H * .75, 60, { angle: -Math.PI * 2 / 3, spread: .35, min: 700, max: 1300 });
-  setTimeout(() => confetti(W / 2, H * .5, 90, { min: 300, max: 900 }), 380);
-  drizzle = 3.2;
-  titleEl.classList.add('wob');
-}, 1900);
+setTimeout(() => titleEl.classList.add('wob'), 1900);
 
-let revealed = false;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const jit = n => (Math.random() * 2 - 1) * n;
 /* 스톱모션: 프레임을 뚝뚝 끊어서 적용 */
@@ -270,15 +207,9 @@ async function sequence() {
 
   /* --- 4. 초대 문구가 한 덩어리씩 뚝뚝 나타남 --- */
   for (const el of sheet.querySelectorAll('.st')) { el.classList.add('on'); await sleep(el.classList.contains('w') ? 320 : 420); }
-  revealed = true;
 }
 setTimeout(sequence, 4400);
 
-/* 초대장이 나온 뒤엔 화면을 톡 누를 때마다 폭죽 */
-window.addEventListener('pointerdown', e => {
-  if (!revealed || e.target.closest('#again')) return;
-  confetti(e.clientX, e.clientY, 36, { angle: -Math.PI / 2, spread: 1.4, min: 300, max: 800 }); buzz(10);
-});
 $('#again').addEventListener('click', () => location.reload());
 })();
 </script>
