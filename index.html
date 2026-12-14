@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-<meta name="theme-color" content="#5a0d10">
+<meta name="theme-color" content="#501c1f">
 <title>HAPPY BIRTHDAY, SH!</title>
 <meta name="claude:search" content="A mobile birthday party invitation page. A wine-red velvet background where Happy Birthday is written out in handwritten script, then a lace envelope rises and a letter slips out in stop-motion, revealing the date, time, place and dress code. Also known as a digital invitation or e-invite.">
 <meta property="og:title" content="HAPPY BIRTHDAY, SH!">
@@ -17,7 +17,7 @@
   --latin:'Playfair Display',Georgia,serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#5a0d10;color:#fff;
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#501c1f;color:#fff;
   font-family:var(--font);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
 
 /* 타이틀 폰트: assets/fonts/ 에 파일을 넣으면 적용돼요 (없으면 Playfair Display 이탤릭으로 대체) */
@@ -25,7 +25,9 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
   src:url(assets/fonts/relationship-of-melodrame.ttf) format('truetype')}
 /* ---------- 배경: 와인색 천 질감 ---------- */
 #app{position:fixed;top:0;height:100vh;height:100dvh;left:50%;width:min(100vw,560px);transform:translateX(-50%);overflow:hidden}
-#bg{position:fixed;inset:0;pointer-events:none;background:#5a0d10 url(assets/bg.webp) center/cover no-repeat}
+#bg{position:fixed;inset:0;pointer-events:none;background-color:#501c1f;background-image:radial-gradient(circle at 14px 14px,#f5c7d1 0 1.7px,transparent 2.2px),radial-gradient(circle at 32px 50px,#f5c7d1 0 1.7px,transparent 2.2px);background-size:36px 72px;background-position:center top}
+#lace{position:absolute;z-index:1;left:0;width:100%;aspect-ratio:390/40;bottom:calc(126px + 1.2vw);background:url(assets/lace.webp) center/100% 100% no-repeat;pointer-events:none;opacity:0;transition:opacity .8s ease}
+#lace.go{opacity:1}#lace.off{opacity:0}
 
 /* ---------- Happy Birthday ---------- */
 #title{opacity:0;transition:opacity .4s;position:absolute;z-index:5;top:0;left:0;width:100%;pointer-events:none}
@@ -70,6 +72,7 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 <body>
 <div id="bg"></div>
 <div id="app">
+  <div id="lace"></div>
 
 <!-- ================= 1. Happy Birthday ================= -->
 <div id="title" aria-label="Happy Birthday">
@@ -143,7 +146,7 @@ let T0 = 0;
 loaded.then(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))).then(() => {
   T0 = performance.now();
   titleEl.style.opacity = 1;
-  setTimeout(() => { titleEl.classList.add('go'); footEl.classList.add('go'); }, 400);
+  setTimeout(() => { titleEl.classList.add('go'); footEl.classList.add('go'); $('#lace').classList.add('go'); }, 400);
   setTimeout(() => { $('#g-h').removeAttribute('mask'); $('#g-b').removeAttribute('mask'); }, 4400);
   setTimeout(sequence, 4300);
 });
@@ -157,7 +160,7 @@ async function sequence() {
   const envEl = $('#env'), mv = $('#cardmv'), sheet = $('#sheet');
   /* --- 레이아웃 계산 --- */
   const tBottom = titleEl.getBoundingClientRect().height;                      // 타이틀은 위에 그대로
-  footEl.classList.add('off');
+  footEl.classList.add('off'); $('#lace').classList.add('off');
   const aTop = tBottom + 6, aBot = H - 14, aH = aBot - aTop;
   const ew = Math.min(W * .9, aH / 1.2495), eh = ew * 1402 / 1122;
   const eL = (W - ew) / 2, eT = aTop + (aH - eh) / 2;
