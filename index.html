@@ -28,12 +28,12 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 #bg{position:fixed;inset:0;pointer-events:none;background:#5a0d10 url(assets/bg.webp) center/cover no-repeat}
 
 /* ---------- Happy Birthday ---------- */
-#title{position:absolute;z-index:5;top:0;left:0;width:100%;pointer-events:none}
+#title{opacity:0;transition:opacity .4s;position:absolute;z-index:5;top:0;left:0;width:100%;pointer-events:none}
 #title svg{display:block;width:100%;height:auto;overflow:hidden}
 .rv{opacity:0;transform:translateY(16px);transition:opacity 1.3s ease,transform 1.3s cubic-bezier(.2,.8,.3,1)}
 .go .rv{opacity:1;transform:none}
 .tw{transform-box:fill-box;transform-origin:center}
-.pen{fill:none;stroke:#fff;stroke-width:62;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.pen{fill:none;stroke:#fff;stroke-width:62;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 3;stroke-dashoffset:1.15}
 .go .pen{stroke-dashoffset:0;transition:stroke-dashoffset 1.5s cubic-bezier(.35,.1,.45,1) .3s}
 .go .pen-b{transition:stroke-dashoffset 1.9s cubic-bezier(.35,.1,.45,1) 1.9s}
 @keyframes tw{0%,100%{opacity:.35;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
@@ -136,8 +136,17 @@ if (window.visualViewport) window.visualViewport.addEventListener('resize', resi
    0.4s  Happy → Birthday 가 차례로 떠오름
    4.0s  봉투가 아래에서 올라오고, 편지가 스톱모션으로 나옴
    ===================================================== */
-setTimeout(() => { titleEl.classList.add('go'); footEl.classList.add('go'); }, 400);
-setTimeout(() => { $('#g-h').removeAttribute('mask'); $('#g-b').removeAttribute('mask'); }, 4400);
+const imgsReady = Promise.all([...document.images].map(i => i.decode ? i.decode().catch(() => {}) : 0));
+const fontsReady = document.fonts ? document.fonts.ready : 0;
+const loaded = Promise.race([Promise.all([imgsReady, fontsReady]), new Promise(r => setTimeout(r, 3500))]);
+let T0 = 0;
+loaded.then(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))).then(() => {
+  T0 = performance.now();
+  titleEl.style.opacity = 1;
+  setTimeout(() => { titleEl.classList.add('go'); footEl.classList.add('go'); }, 400);
+  setTimeout(() => { $('#g-h').removeAttribute('mask'); $('#g-b').removeAttribute('mask'); }, 4400);
+  setTimeout(sequence, 4300);
+});
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const jit = n => (Math.random() * 2 - 1) * n;
@@ -194,7 +203,6 @@ async function sequence() {
   /* --- 4. 초대 문구가 차례로 나타남 --- */
   for (const el of sheet.querySelectorAll('.st')) { el.classList.add('on'); await sleep(el.classList.contains('rows') ? 0 : 170); }
 }
-setTimeout(sequence, 4300);
 
 })();
 </script>
