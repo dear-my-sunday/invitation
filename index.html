@@ -9,7 +9,7 @@
 <meta property="og:description" content="SH의 생일파티에 초대합니다">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Fredoka:wght@500;600&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
 <style>
 :root{
   --font:'Jua','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
@@ -19,6 +19,11 @@
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#0a0a0a;color:#fff;
   font-family:var(--font);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
 
+/* 타이틀 폰트: assets/fonts/ 에 파일을 넣으면 적용돼요 (없으면 Playfair Display 이탤릭으로 대체) */
+@font-face{font-family:'Relationship of Melodrame';font-display:swap;
+  src:url(assets/fonts/relationship-of-melodrame.woff2) format('woff2'),
+      url(assets/fonts/relationship-of-melodrame.otf) format('opentype'),
+      url(assets/fonts/relationship-of-melodrame.ttf) format('truetype')}
 /* ---------- 배경 반짝이 ---------- */
 #sky{position:fixed;inset:0;pointer-events:none}
 #sky i{position:absolute;border-radius:50%;background:#fff;opacity:.15;animation:tw 3s ease-in-out infinite}
@@ -26,10 +31,10 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 
 /* ---------- HAPPY BIRTHDAY, SH! ---------- */
 #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:0 16px 6vh;pointer-events:none;z-index:5}
-#title{text-align:center;font-family:var(--latin);font-weight:600;color:#fff;line-height:1.05;transform-origin:50% 0;
+#title{text-align:center;font-family:'Relationship of Melodrame','Playfair Display',Georgia,serif;font-style:normal;font-weight:400;color:#fff;line-height:1.05;transform-origin:50% 0;
   transition:transform 1.3s cubic-bezier(.22,.9,.25,1)}
-#title .l1{font-size:min(9.2vw,40px);letter-spacing:.03em;white-space:nowrap}
-#title .l2{font-size:min(34vw,150px);margin-top:.04em;letter-spacing:.01em}
+#title .l1{font-size:min(9.4vw,42px);letter-spacing:0;white-space:nowrap}
+#title .l2{font-size:min(40vw,170px);margin-top:.02em;letter-spacing:0}
 #title span{display:inline-block;opacity:0;transform:translateY(60px) scale(.4) rotate(10deg)}
 #title.go span{animation:rise .8s cubic-bezier(.2,1.5,.4,1) forwards;animation-delay:calc(var(--i)*60ms)}
 #title .sp{width:.3em}
