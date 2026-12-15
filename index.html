@@ -62,11 +62,11 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 .st{opacity:0;transition:opacity .6s ease}.st.on{opacity:1}
 .inner>*{position:absolute}
 .i-title{left:15.4%;top:30.6%;width:69.2%;height:auto}
-.i-star{left:47.8%;top:38.6%;width:4.6%;height:auto}
+.i-star{left:47.84%;top:38.65%;width:4.61%;height:auto;aspect-ratio:1}
 .rows{left:8.36%;width:82.7%;top:46.07%}
-.row{display:flex;justify-content:space-between;align-items:flex-end;height:9.8cqw;padding-bottom:1.5cqw;border-bottom:1px solid rgba(31,31,31,.55);color:#1f1f1f;line-height:1}
-.row b{font-weight:400;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:3.9cqw;letter-spacing:.02em}
-.row span{font-family:'Relationship of Melodrame','Playfair Display',Georgia,serif;font-size:3.6cqw;text-align:right}
+.row{position:relative;display:flex;justify-content:flex-end;align-items:flex-end;height:9.8cqw;padding-bottom:1.15cqw;border-bottom:1px solid rgba(31,31,31,.55);color:#1f1f1f;line-height:1}
+.row .lb{position:absolute;top:0;height:8.07cqw;width:auto;display:block}
+.row span{font-family:'Relationship of Melodrame','Playfair Display',Georgia,serif;font-size:3.46cqw;text-align:right}
 </style>
 </head>
 <body>
@@ -99,13 +99,13 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
   <img class="cover" id="cover" src="assets/invite-you.svg" alt="Invite You">
   <div class="inner">
     <img class="st i-title" src="assets/sh-title.svg" alt="SH's Birthday party">
-    <svg class="st i-star" viewBox="-1 -1 2 2" aria-hidden="true"><path fill="#a80000" d="M0-1C.07-.28.28-.07 1 0C.28.07.07.28 0 1C-.07.28-.28.07-1 0C-.28-.07-.07-.28 0-1Z"/></svg>
+    <img class="st i-star" src="assets/star.webp" alt="">
     <!-- ✏️ 아래 내용을 수정하세요 -->
     <div class="rows">
-      <div class="row st"><b>Date</b><span>2026. 12. 30</span></div>
-      <div class="row st"><b>Time</b><span>17:30</span></div>
-      <div class="row st"><b>Place</b><span>Line 5 Balsan Station</span></div>
-      <div class="row st"><b>Dress code</b><span>Black &amp; White</span></div>
+      <div class="row st"><img class="lb" src="assets/label-date.webp" alt="Date" style="left:0.00cqw"><span>2026. 12. 30</span></div>
+      <div class="row st"><img class="lb" src="assets/label-time.webp" alt="Time" style="left:0.86cqw"><span>17:30</span></div>
+      <div class="row st"><img class="lb" src="assets/label-place.webp" alt="Place" style="left:0.29cqw"><span>Line 5 Balsan Station</span></div>
+      <div class="row st"><img class="lb" src="assets/label-dress.webp" alt="Dress code" style="left:0.00cqw"><span>Black &amp; White</span></div>
     </div>
     <!-- ✏️ 여기까지 -->
   </div>
