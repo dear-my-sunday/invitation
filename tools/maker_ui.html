@@ -12,8 +12,8 @@ html,body{margin:0;height:100%;font:14px/1.45 -apple-system,'Apple SD Gothic Neo
 h1{font-size:18px;margin:0 0 2px}.sub{color:#777;margin:0 0 18px;font-size:13px}
 h2{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#888;margin:22px 0 8px}
 label{display:block;font-size:12px;color:#666;margin:10px 0 4px}
-input[type=text],input[type=date],input[type=time]{width:100%;padding:9px 10px;border:1px solid #d9d3cd;border-radius:8px;font:inherit;background:#fff}
-input[type=text]:focus,input[type=date]:focus,input[type=time]:focus{outline:2px solid #c9a7a7;border-color:#c9a7a7}
+input[type=text]{width:100%;padding:9px 10px;border:1px solid #d9d3cd;border-radius:8px;font:inherit;background:#fff}
+input[type=text]:focus{outline:2px solid #c9a7a7;border-color:#c9a7a7}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1px solid #d9d3cd;background:#fff;border-radius:999px;padding:6px 11px;font:inherit;font-size:13px;cursor:pointer}
 .chip.on{background:#1d1d1f;color:#fff;border-color:#1d1d1f}
@@ -22,7 +22,12 @@ input[type=text]:focus,input[type=date]:focus,input[type=time]:focus{outline:2px
 .colors{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
 .colors label{margin:0;display:flex;align-items:center;gap:8px;color:#444;font-size:13px}
 .colors input{width:34px;height:28px;padding:0;border:1px solid #d9d3cd;border-radius:6px;background:none}
-.irow{display:flex;align-items:center;gap:12px;margin:8px 0}.irow img{width:78px;height:34px;object-fit:contain;object-position:left center;flex:none}
+.paperbox{background:#efe9dd;border-radius:10px;padding:6px 16px 10px}
+.irow{display:flex;align-items:flex-end;gap:12px;border-bottom:1px solid rgba(31,31,31,.55);height:50px;padding-bottom:6px}
+.irow img{width:74px;height:30px;object-fit:contain;object-position:left bottom;flex:none}
+.irow input[type=text]{border:0;outline:0;background:transparent;border-radius:0;padding:0 0 2px;text-align:right;font-family:'Relationship of Melodrame',Georgia,serif;font-size:17px;color:#1f1f1f}
+.irow input::placeholder{color:#aaa}
+@font-face{font-family:'Relationship of Melodrame';src:url(assets/fonts/relationship-of-melodrame.ttf) format('truetype')}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .note{font-size:12px;color:#999;margin-top:6px}
 #bar{position:sticky;bottom:0;margin:22px -22px 0;padding:14px 22px;background:#fff;border-top:1px solid #eee;display:flex;gap:8px}
@@ -54,10 +59,12 @@ input[type=text]:focus,input[type=date]:focus,input[type=time]:focus{outline:2px
     <label>초대장 제목</label><input type="text" id="card">
 
     <h2>초대 정보</h2>
-    <div class="irow"><img src="assets/label-date.webp" alt="Date"><input type="date" id="date"></div>
-    <div class="irow"><img src="assets/label-time.webp" alt="Time"><input type="time" id="time"></div>
-    <div class="irow"><img src="assets/label-place.webp" alt="Place"><input type="text" id="place"></div>
-    <div class="irow"><img src="assets/label-dress.webp" alt="Dress code"><input type="text" id="dress"></div>
+    <div class="paperbox">
+      <div class="irow"><img src="assets/label-date.webp" alt="Date"><input type="text" id="date" placeholder="yyyy. mm. dd"></div>
+      <div class="irow"><img src="assets/label-time.webp" alt="Time"><input type="text" id="time" placeholder="HH:MM"></div>
+      <div class="irow"><img src="assets/label-place.webp" alt="Place"><input type="text" id="place" placeholder="장소"></div>
+      <div class="irow"><img src="assets/label-dress.webp" alt="Dress code"><input type="text" id="dress" placeholder="드레스코드"></div>
+    </div>
 
     <h2>컬러 테마</h2>
     <div class="chips" id="themes"></div>
@@ -98,16 +105,16 @@ const THEMES = {
   cloud:     { name:'Cloud',      bg:'#b9d3ee', dot:'#ffffff', title:'#1c3a6e', accent:'#1c3a6e', paper:'#f3f8ff', foot:'#3f5d8c' }
 };
 const PRESETS = {
-  birthday: { name:'Happy Birthday',  lines:['Happy','Birthday'],    card:"SH's Birthday party",  date:'2026-12-30', time:'17:30' },
-  newyear:  { name:'Happy New Year',  lines:['Happy','New Year'],    ws:-.3, card:"New Year's Eve party", date:'2026-12-31', time:'21:00' },
-  bye2026:  { name:'Bye 2026!',       lines:['Bye 2026!'],           card:'Goodbye 2026 party',   date:'2026-12-31', time:'20:00' },
-  hello2027:{ name:'Hello 2027',      lines:['Hello 2027'],          card:'Welcome 2027 party',   date:'2027-01-01', time:'18:00' },
-  xmas:     { name:'Merry Christmas', lines:['Merry','Christmas'],   card:'Christmas party',      date:'2026-12-25', time:'18:00', dress:'Red & Green' },
-  anniv:    { name:'Anniversary',     lines:['Happy','Anniversary'], card:'Anniversary dinner',   date:'2026-12-30', time:'19:00', dress:'Dress up' }
+  birthday: { name:'Happy Birthday',  lines:['Happy','Birthday'],    card:"SH's Birthday party",  date:'2026. 12. 30', time:'17:30' },
+  newyear:  { name:'Happy New Year',  lines:['Happy','New year'],    ws:-.3, card:"New Year's Eve party", date:'2026. 12. 31', time:'21:00' },
+  bye2026:  { name:'Bye 2026!',       lines:['Bye 2026!'],           card:'Goodbye 2026 party',   date:'2026. 12. 31', time:'20:00' },
+  hello2027:{ name:'Hello 2027',      lines:['Hello 2027'],          card:'Welcome 2027 party',   date:'2027. 01. 01', time:'18:00' },
+  xmas:     { name:'Merry Christmas', lines:['Merry','Christmas'],   card:'Christmas party',      date:'2026. 12. 25', time:'18:00', dress:'Red & Green' },
+  anniv:    { name:'Anniversary',     lines:['Happy','Anniversary'], card:'Anniversary dinner',   date:'2026. 12. 30', time:'19:00', dress:'Dress up' }
 };
 const $ = id => document.getElementById(id);
 const TXT = ['cover','card','date','time','place','dress'];
-let lines = ['Happy', 'New Year'], ws;
+let lines = ['Happy', 'New year'], ws;
 const COL = ['bg','dot','title','accent','paper'];
 const COLMAP = {bg:'c-bg',dot:'c-dot',title:'c-title',accent:'c-accent',paper:'c-paper'};
 
@@ -126,7 +133,7 @@ function config(instant){
   const v = k => $(k).value;
   return { instant, theme,
     preset:{ name: lines.join(' '), lines, ws, card: v('card'), cover: v('cover') },
-    info:{ date: v('date').replace(/-/g, '. '), time: v('time'), place: v('place'), dress: v('dress'), foot: '' } };
+    info:{ date: v('date'), time: v('time'), place: v('place'), dress: v('dress'), foot: '' } };
 }
 function build(instant){
   const cfg = config(instant), esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

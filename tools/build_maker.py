@@ -29,7 +29,7 @@ for rel in sorted(used, key=len, reverse=True):
 html = re.sub(r'<meta (?:property="og:[^"]*"|name="twitter:[^"]*"|name="claude:search")[^>]*>\n?', '', html)
 
 ui = open(os.path.join(ROOT, 'tools', 'maker_ui.html'), encoding='utf8').read()
-for rel in set(re.findall(r'assets/label-[a-z]+\.webp', ui)):
+for rel in set(re.findall(r'assets/[A-Za-z0-9_\-./]+\.(?:webp|woff2|ttf)', ui)):
     ui = ui.replace(rel, uri(rel))
 tpl = json.dumps(html).replace('<', '\\u003c')
 assert '/*__TEMPLATE__*/' in ui
