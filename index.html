@@ -54,7 +54,7 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 .wipe{transform:translateX(-760px)}                 /* 글자 쓰기(와이프) 애니메이션 */
 .go .wipe{transform:none;transition:transform 1.6s cubic-bezier(.35,.1,.45,1) .3s}
 .go .wipe.w2{transition-duration:1.9s;transition-delay:1.5s}
-.hl{font-family:var(--script);fill:currentColor}
+.hl{font-family:var(--script);fill:currentColor;word-spacing:-.14em}
 #foot{position:absolute;z-index:5;left:0;right:0;bottom:34px;display:flex;flex-direction:column;align-items:center;gap:7px;pointer-events:none;
   font-family:'Relationship of Melodrame','Playfair Display',Georgia,serif;font-size:12px;color:var(--foot);opacity:0;transition:opacity 1.2s ease}
 #foot.go{opacity:1}#foot.off{opacity:0;transition:opacity .8s ease}
@@ -229,7 +229,7 @@ function fitTitle() {                                // 글자 길이에 맞춰 
     const w = el.getComputedTextLength() || 1, s = Math.min(maxS, 100 * maxW / w);
     el.setAttribute('font-size', s.toFixed(1)); return s;
   };
-  const s1 = fit(t1, -10, 104, 246, 104), s2 = fit(t2, 394, 192, 324, 106);
+  const s1 = fit(t1, -24, 112, 262, 103), s2 = fit(t2, 404, 184, 318, 103);   // Figma 원본: 두 줄 모두 103px, 필요할 때만 줄여요
   const b1 = t1.getBBox(), b2 = t2.getBBox();
   const sz = 28.4, sp = $('#sp');
   sp.innerHTML = SPARK(Math.min(b1.x + b1.width + 6, 392), Math.max(b1.y + b1.height * .02 - 4, 2), sz, 1.1)
