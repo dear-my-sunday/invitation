@@ -22,13 +22,7 @@ input[type=text]:focus{outline:2px solid #c9a7a7;border-color:#c9a7a7}
 .colors{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
 .colors label{margin:0;display:flex;align-items:center;gap:8px;color:#444;font-size:13px}
 .colors input{width:34px;height:28px;padding:0;border:1px solid #d9d3cd;border-radius:6px;background:none}
-.paperbox{background:#efe9dd;border-radius:10px;padding:6px 16px 10px}
-.irow{display:flex;align-items:baseline;padding-top:6px;gap:12px;border-bottom:1px solid rgba(31,31,31,.55);height:52px;padding-bottom:4px}
-.irow input.lbin[type=text]{flex:none;width:44%;text-align:left;font-family:'Aquiline Two',Georgia,serif;font-size:20px}
-.irow input[type=text]{height:42px;line-height:1.7;min-width:0;border:0;outline:0;background:transparent;border-radius:0;padding:0 0 2px;text-align:right;font-family:'Relationship of Melodrame',Georgia,serif;font-size:17px;color:#1f1f1f}
-.irow input::placeholder{color:#aaa}
-@font-face{font-family:'Aquiline Two';src:url(assets/fonts/aquiline-two.woff2) format('woff2')}
-@font-face{font-family:'Relationship of Melodrame';src:url(assets/fonts/relationship-of-melodrame.ttf) format('truetype')}
+.info{display:grid;grid-template-columns:1fr 2fr;gap:8px 10px}.info label{margin:6px 0 0}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .note{font-size:12px;color:#999;margin-top:6px}
 #bar{position:sticky;bottom:0;margin:22px -22px 0;padding:14px 22px;background:#fff;border-top:1px solid #eee;display:flex;gap:8px}
@@ -60,11 +54,12 @@ input[type=text]:focus{outline:2px solid #c9a7a7;border-color:#c9a7a7}
     <label>초대장 제목</label><input type="text" id="card">
 
     <h2>초대 정보</h2>
-    <div class="paperbox">
-      <div class="irow"><input type="text" class="lbin" id="lb-date" placeholder="Date"><input type="text" id="date" placeholder="yyyy. mm. dd"></div>
-      <div class="irow"><input type="text" class="lbin" id="lb-time" placeholder="Time"><input type="text" id="time" placeholder="HH:MM"></div>
-      <div class="irow"><input type="text" class="lbin" id="lb-place" placeholder="Place"><input type="text" id="place" placeholder="장소"></div>
-      <div class="irow"><input type="text" class="lbin" id="lb-dress" placeholder="Dress code"><input type="text" id="dress" placeholder="드레스코드"></div>
+    <div class="info">
+      <label>항목 이름</label><label>내용</label>
+      <input type="text" id="lb-date" placeholder="Date"><input type="text" id="date" placeholder="yyyy. mm. dd">
+      <input type="text" id="lb-time" placeholder="Time"><input type="text" id="time" placeholder="HH:MM">
+      <input type="text" id="lb-place" placeholder="Place"><input type="text" id="place" placeholder="장소">
+      <input type="text" id="lb-dress" placeholder="Dress code"><input type="text" id="dress" placeholder="드레스코드">
     </div>
 
     <h2>컬러 테마</h2>
