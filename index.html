@@ -54,7 +54,7 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 .wipe{transform:translateX(-760px)}                 /* 글자 쓰기(와이프) 애니메이션 */
 .go .wipe{transform:none;transition:transform 1.6s cubic-bezier(.35,.1,.45,1) .3s}
 .go .wipe.w2{transition-duration:1.9s;transition-delay:1.5s}
-.hl{font-family:var(--script);fill:currentColor;word-spacing:-.14em}
+.hl{font-family:var(--script);fill:currentColor}
 #foot{position:absolute;z-index:5;left:0;right:0;bottom:34px;display:flex;flex-direction:column;align-items:center;gap:7px;pointer-events:none;
   font-family:'Relationship of Melodrame','Playfair Display',Georgia,serif;font-size:12px;color:var(--foot);opacity:0;transition:opacity 1.2s ease}
 #foot.go{opacity:1}#foot.off{opacity:0;transition:opacity .8s ease}
@@ -169,11 +169,11 @@ const THEMES = {
 /* ✍️ 문구 프리셋 : lines 헤드라인 2줄 / card 초대장 속 제목 / cover 봉투 위 문구 / info 이 프리셋에서만 바꿀 정보 */
 const PRESETS = {
   birthday: { name:'Happy Birthday',  lines:['Happy','Birthday'],  art:'original', card:"SH's Birthday party", cover:'Invite You' },
-  newyear:  { name:'Happy New Year',  lines:['Happy','New Year'],  card:"New Year's Eve party", cover:'Invite You',
+  newyear:  { name:'Happy New Year',  lines:['Happy','New Year'],  ws:-.3, card:"New Year's Eve party", cover:'Invite You',
               info:{ date:'2026. 12. 31', time:'21:00', foot:'Count down with me!' } },
-  bye2026:  { name:'Bye Bye 2026',    lines:['Bye Bye','2026'],    card:'Goodbye 2026 party',   cover:'Invite You',
+  bye2026:  { name:'Bye 2026!',       lines:['Bye 2026!'],    card:'Goodbye 2026 party',   cover:'Invite You',
               info:{ date:'2026. 12. 31', time:'20:00', foot:'See you in 2027!' } },
-  hello2027:{ name:'Hello 2027',      lines:['Hello','2027'],      card:'Welcome 2027 party',   cover:'Invite You',
+  hello2027:{ name:'Hello 2027',      lines:['Hello 2027'],      card:'Welcome 2027 party',   cover:'Invite You',
               info:{ date:'2027. 01. 01', time:'18:00', foot:'Cheers to a new year!' } },
   xmas:     { name:'Merry Christmas', lines:['Merry','Christmas'], card:'Christmas party',      cover:'Invite You',
               info:{ date:'2026. 12. 25', time:'18:00', dress:'Red & Green', foot:'Merry & bright, come over!' } },
@@ -211,15 +211,15 @@ function buildTitle() {
     titleEl.innerHTML = `<svg viewBox="-34 0 462 215" xmlns="${NS}" role="img" aria-label="${esc(PR.lines.join(' '))}">${tplHTML('art-title')}${SPARK(249.8,91.5,28.4,1.1)}${SPARK(91.8,155.5,28.4,1.7)}</svg>`;
     return;
   }
-  const [l1, l2] = PR.lines;
+  const [l1, l2] = PR.lines, two = !!(l2 && l2.trim());
   titleEl.innerHTML = `<svg viewBox="-34 0 462 215" xmlns="${NS}" role="img" aria-label="${esc(PR.lines.join(' '))}">
     <defs>
       <linearGradient id="wg" gradientUnits="userSpaceOnUse" x1="-60" x2="700"><stop offset="0" stop-color="#fff"/><stop offset=".82" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
       <mask id="mk-1" maskUnits="userSpaceOnUse" x="-60" y="0" width="520" height="215"><rect class="wipe" x="-60" y="0" width="760" height="215" fill="url(#wg)"/></mask>
       <mask id="mk-2" maskUnits="userSpaceOnUse" x="-60" y="0" width="520" height="215"><rect class="wipe w2" x="-60" y="0" width="760" height="215" fill="url(#wg)"/></mask>
     </defs>
-    <g mask="url(#mk-1)"><text class="hl" id="t1">${esc(l1)}</text></g>
-    <g mask="url(#mk-2)"><text class="hl" id="t2" text-anchor="end">${esc(l2)}</text></g>
+    <g mask="url(#mk-1)"><text class="hl" id="t1" style="word-spacing:${PR.ws ?? -0.08}em">${esc(l1)}</text></g>
+    ${two ? `<g mask="url(#mk-2)"><text class="hl" id="t2" text-anchor="end" style="word-spacing:${PR.ws ?? -0.08}em">${esc(l2)}</text></g>` : ''}
     <g id="sp"></g></svg>`;
 }
 function fitTitle() {                                // 글자 길이에 맞춰 크기/위치 자동 조절
@@ -229,9 +229,17 @@ function fitTitle() {                                // 글자 길이에 맞춰 
     const w = el.getComputedTextLength() || 1, s = Math.min(maxS, 100 * maxW / w);
     el.setAttribute('font-size', s.toFixed(1)); return s;
   };
-  const s1 = fit(t1, -24, 112, 262, 103), s2 = fit(t2, 404, 184, 318, 103);   // Figma 원본: 두 줄 모두 103px, 필요할 때만 줄여요
-  const b1 = t1.getBBox(), b2 = t2.getBBox();
   const sz = 28.4, sp = $('#sp');
+  if (!t2) {                                         // 한 줄 헤드라인: 가운데 정렬
+    t1.setAttribute('text-anchor', 'middle');
+    fit(t1, 190, 148, 380, 112);
+    const b = t1.getBBox();
+    sp.innerHTML = SPARK(Math.min(b.x + b.width - 6, 392), Math.max(b.y + 8, 2), sz, 1.1)
+                 + SPARK(Math.max(b.x - 6, -30), b.y + b.height * .62, sz, 1.7);
+    return;
+  }
+  fit(t1, -24, 112, 262, 103); fit(t2, 404, 184, 318, 103);   // Figma 원본: 두 줄 모두 103px, 필요할 때만 줄여요
+  const b1 = t1.getBBox(), b2 = t2.getBBox();
   sp.innerHTML = SPARK(Math.min(b1.x + b1.width + 6, 392), Math.max(b1.y + b1.height * .02 - 4, 2), sz, 1.1)
                + SPARK(Math.max(b2.x - sz - 8, -30), b2.y + b2.height * .55, sz, 1.7);
 }
@@ -257,6 +265,7 @@ function buildCard() {
   const L = (f, l) => `<img class="lb" src="assets/label-${f}.webp" alt="" style="left:${l}cqw">`;
   $('#rows').innerHTML = [['date', '0.00', INFO.date], ['time', '0.86', INFO.time], ['place', '0.29', INFO.place], ['dress', '0.00', INFO.dress]]
     .map(([f, l, v]) => `<div class="row st">${L(f, l)}<span>${esc(v)}</span></div>`).join('');
+  if (!INFO.foot) footEl.style.display = 'none';
   footEl.querySelector('span').textContent = INFO.date.replace(/\.\s*/g, ' . ').trim() + ' ' + INFO.foot;
   document.title = PR.name.toUpperCase();
 }

@@ -12,8 +12,8 @@ html,body{margin:0;height:100%;font:14px/1.45 -apple-system,'Apple SD Gothic Neo
 h1{font-size:18px;margin:0 0 2px}.sub{color:#777;margin:0 0 18px;font-size:13px}
 h2{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#888;margin:22px 0 8px}
 label{display:block;font-size:12px;color:#666;margin:10px 0 4px}
-input[type=text]{width:100%;padding:9px 10px;border:1px solid #d9d3cd;border-radius:8px;font:inherit;background:#fff}
-input[type=text]:focus{outline:2px solid #c9a7a7;border-color:#c9a7a7}
+input[type=text],input[type=date],input[type=time]{width:100%;padding:9px 10px;border:1px solid #d9d3cd;border-radius:8px;font:inherit;background:#fff}
+input[type=text]:focus,input[type=date]:focus,input[type=time]:focus{outline:2px solid #c9a7a7;border-color:#c9a7a7}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1px solid #d9d3cd;background:#fff;border-radius:999px;padding:6px 11px;font:inherit;font-size:13px;cursor:pointer}
 .chip.on{background:#1d1d1f;color:#fff;border-color:#1d1d1f}
@@ -22,6 +22,7 @@ input[type=text]:focus{outline:2px solid #c9a7a7;border-color:#c9a7a7}
 .colors{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
 .colors label{margin:0;display:flex;align-items:center;gap:8px;color:#444;font-size:13px}
 .colors input{width:34px;height:28px;padding:0;border:1px solid #d9d3cd;border-radius:6px;background:none}
+.irow{display:flex;align-items:center;gap:12px;margin:8px 0}.irow img{width:78px;height:34px;object-fit:contain;object-position:left center;flex:none}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .note{font-size:12px;color:#999;margin-top:6px}
 #bar{position:sticky;bottom:0;margin:22px -22px 0;padding:14px 22px;background:#fff;border-top:1px solid #eee;display:flex;gap:8px}
@@ -48,17 +49,15 @@ input[type=text]:focus{outline:2px solid #c9a7a7;border-color:#c9a7a7}
     <h2>문구 프리셋</h2>
     <div class="chips" id="presets"></div>
 
-    <h2>헤드라인 (영문 추천)</h2>
-    <div class="row2"><div><label>윗줄</label><input type="text" id="l1"></div><div><label>아랫줄</label><input type="text" id="l2"></div></div>
+    <h2>초대장 문구</h2>
     <label>봉투 위 문구</label><input type="text" id="cover">
     <label>초대장 제목</label><input type="text" id="card">
 
     <h2>초대 정보</h2>
-    <div class="row2"><div><label>날짜 (예: 2026. 12. 31)</label><input type="text" id="date"></div><div><label>시간</label><input type="text" id="time"></div></div>
-    <label>장소</label><input type="text" id="place">
-    <label>드레스코드</label><input type="text" id="dress">
-    <label>맨 아래 작은 문구 (날짜가 앞에 자동으로 붙어요)</label><input type="text" id="foot">
-    <div class="note">Date / Time / Place / Dress code 라벨은 디자인 그대로 고정이에요.</div>
+    <div class="irow"><img src="assets/label-date.webp" alt="Date"><input type="date" id="date"></div>
+    <div class="irow"><img src="assets/label-time.webp" alt="Time"><input type="time" id="time"></div>
+    <div class="irow"><img src="assets/label-place.webp" alt="Place"><input type="text" id="place"></div>
+    <div class="irow"><img src="assets/label-dress.webp" alt="Dress code"><input type="text" id="dress"></div>
 
     <h2>컬러 테마</h2>
     <div class="chips" id="themes"></div>
@@ -70,8 +69,7 @@ input[type=text]:focus{outline:2px solid #c9a7a7;border-color:#c9a7a7}
       <label><input type="color" id="c-title">헤드라인 글씨</label>
       <label><input type="color" id="c-accent">초대장 글씨·별</label>
       <label><input type="color" id="c-paper">종이 색</label>
-      <label><input type="color" id="c-foot">아래 작은 글씨</label>
-    </div>
+          </div>
 
     <div class="note" style="margin:18px 0 0">다운로드한 HTML 파일은 이미지와 폰트가 모두 들어 있어서, 인터넷 없이도 열려요. 폰에서 보여주거나 Netlify Drop 같은 곳에 올리면 링크로 공유할 수 있어요.</div>
     <div id="bar">
@@ -100,17 +98,18 @@ const THEMES = {
   cloud:     { name:'Cloud',      bg:'#b9d3ee', dot:'#ffffff', title:'#1c3a6e', accent:'#1c3a6e', paper:'#f3f8ff', foot:'#3f5d8c' }
 };
 const PRESETS = {
-  birthday: { name:'Happy Birthday',  l1:'Happy',  l2:'Birthday',    card:"SH's Birthday party",  date:'2026. 12. 30', time:'17:30', foot:'SH day, I will invite you!' },
-  newyear:  { name:'Happy New Year',  l1:'Happy',  l2:'New Year',    card:"New Year's Eve party", date:'2026. 12. 31', time:'21:00', foot:'Count down with me!' },
-  bye2026:  { name:'Bye Bye 2026',    l1:'Bye Bye',l2:'2026',        card:'Goodbye 2026 party',   date:'2026. 12. 31', time:'20:00', foot:'See you in 2027!' },
-  hello2027:{ name:'Hello 2027',      l1:'Hello',  l2:'2027',        card:'Welcome 2027 party',   date:'2027. 01. 01', time:'18:00', foot:'Cheers to a new year!' },
-  xmas:     { name:'Merry Christmas', l1:'Merry',  l2:'Christmas',   card:'Christmas party',      date:'2026. 12. 25', time:'18:00', foot:'Merry & bright, come over!', dress:'Red & Green' },
-  anniv:    { name:'Anniversary',     l1:'Happy',  l2:'Anniversary', card:'Anniversary dinner',   date:'2026. 12. 30', time:'19:00', foot:'Let us celebrate together', dress:'Dress up' }
+  birthday: { name:'Happy Birthday',  lines:['Happy','Birthday'],    card:"SH's Birthday party",  date:'2026-12-30', time:'17:30' },
+  newyear:  { name:'Happy New Year',  lines:['Happy','New Year'],    ws:-.3, card:"New Year's Eve party", date:'2026-12-31', time:'21:00' },
+  bye2026:  { name:'Bye 2026!',       lines:['Bye 2026!'],           card:'Goodbye 2026 party',   date:'2026-12-31', time:'20:00' },
+  hello2027:{ name:'Hello 2027',      lines:['Hello 2027'],          card:'Welcome 2027 party',   date:'2027-01-01', time:'18:00' },
+  xmas:     { name:'Merry Christmas', lines:['Merry','Christmas'],   card:'Christmas party',      date:'2026-12-25', time:'18:00', dress:'Red & Green' },
+  anniv:    { name:'Anniversary',     lines:['Happy','Anniversary'], card:'Anniversary dinner',   date:'2026-12-30', time:'19:00', dress:'Dress up' }
 };
 const $ = id => document.getElementById(id);
-const TXT = ['l1','l2','cover','card','date','time','place','dress','foot'];
-const COL = ['bg','dot','title','accent','paper','foot'];
-const COLMAP = {bg:'c-bg',dot:'c-dot',title:'c-title',accent:'c-accent',paper:'c-paper',foot:'c-foot'};
+const TXT = ['cover','card','date','time','place','dress'];
+let lines = ['Happy', 'New Year'], ws;
+const COL = ['bg','dot','title','accent','paper'];
+const COLMAP = {bg:'c-bg',dot:'c-dot',title:'c-title',accent:'c-accent',paper:'c-paper'};
 
 function setText(o){ for (const k of TXT) if (o[k] !== undefined) $(k).value = o[k]; }
 function setTheme(t){ for (const k of COL) $(COLMAP[k]).value = t[k]; markTheme(); }
@@ -121,13 +120,13 @@ function markTheme(){
 const hex = h => [1,3,5].map(i => parseInt(h.substr(i,2),16));
 const lum = h => { const [r,g,b] = hex(h); return (0.299*r + 0.587*g + 0.114*b) / 255; };
 function config(instant){
-  const c = {}; for (const k of COL) c[k] = $(COLMAP[k]).value;
+  const c = {}; for (const k of COL) c[k] = $(COLMAP[k]).value; c.foot = c.title;
   const dark = lum(c.title) < .45;                      // 어두운 글씨면 흰 빛, 밝은 글씨면 글씨색 빛
   const theme = Object.assign({ name:'custom', glow: dark ? '255,255,255' : hex(c.title).join(','), glow3: dark ? '255,255,255' : hex(c.dot).join(',') }, c);
   const v = k => $(k).value;
   return { instant, theme,
-    preset:{ name: (v('l1') + ' ' + v('l2')).trim() || 'Invitation', lines:[v('l1'), v('l2') || ' '], card: v('card'), cover: v('cover') },
-    info:{ date:v('date'), time:v('time'), place:v('place'), dress:v('dress'), foot:v('foot') } };
+    preset:{ name: lines.join(' '), lines, ws, card: v('card'), cover: v('cover') },
+    info:{ date: v('date').replace(/-/g, '. '), time: v('time'), place: v('place'), dress: v('dress'), foot: '' } };
 }
 function build(instant){
   const cfg = config(instant), esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -141,7 +140,7 @@ function schedule(){ clearTimeout(timer); timer = setTimeout(() => render(true),
 /* 폼 만들기 */
 $('presets').innerHTML = Object.entries(PRESETS).map(([k,p]) => `<button class="chip" data-k="${k}">${p.name}</button>`).join('');
 $('themes').innerHTML = Object.entries(THEMES).map(([k,t]) => `<button class="sw" title="${t.name}" data-k="${k}" style="background:linear-gradient(135deg,${t.bg} 55%,${t.accent} 55%)"></button>`).join('');
-$('presets').onclick = e => { const b = e.target.closest('button'); if (!b) return; const p = PRESETS[b.dataset.k];
+$('presets').onclick = e => { const b = e.target.closest('button'); if (!b) return; const p = PRESETS[b.dataset.k]; lines = p.lines; ws = p.ws;
   setText(Object.assign({ cover:'Invite You', place:'Line 5 Balsan Station', dress:'Black & White' }, p));
   document.querySelectorAll('#presets .chip').forEach(x => x.classList.toggle('on', x === b)); render(true); };
 $('themes').onclick = e => { const b = e.target.closest('button'); if (!b) return; setTheme(THEMES[b.dataset.k]); render(true); };
@@ -164,6 +163,7 @@ function fit(){
 }
 addEventListener('resize', fit);
 
+lines = PRESETS.newyear.lines; ws = PRESETS.newyear.ws;
 setText(Object.assign({ cover:'Invite You', place:'Line 5 Balsan Station', dress:'Black & White' }, PRESETS.newyear));
 document.querySelector('#presets .chip').classList.remove('on');
 setTheme(THEMES.wine); fit(); render(true);

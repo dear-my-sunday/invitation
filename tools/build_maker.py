@@ -29,6 +29,8 @@ for rel in sorted(used, key=len, reverse=True):
 html = re.sub(r'<meta (?:property="og:[^"]*"|name="twitter:[^"]*"|name="claude:search")[^>]*>\n?', '', html)
 
 ui = open(os.path.join(ROOT, 'tools', 'maker_ui.html'), encoding='utf8').read()
+for rel in set(re.findall(r'assets/label-[a-z]+\.webp', ui)):
+    ui = ui.replace(rel, uri(rel))
 tpl = json.dumps(html).replace('<', '\\u003c')
 assert '/*__TEMPLATE__*/' in ui
 out = ui.replace('/*__TEMPLATE__*/', 'const TPL = ' + tpl + ';')
